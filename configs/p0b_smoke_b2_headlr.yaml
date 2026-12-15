@@ -1,0 +1,10 @@
+# P0-B smoke K2: như p0b_smoke_b2.yaml + LR riêng 1e-3 cho head và CRF. Chỉ kiểm tra CƠ CHẾ (CRF có học không),
+# không phải thí nghiệm, không dùng để chọn cấu hình (P0-4 có spec và luật chọn riêng).
+phase: P0B
+data: {name: vnslu}
+model: {type: transformer, pretrained: FacebookAI/xlm-roberta-base, dropout: 0.1, max_len: 128}
+train: {lr: 4.0e-5, head_lr: 1.0e-3, crf_lr: 1.0e-3, batch_size: 32, eval_batch_size: 64, epochs: 2,
+        lr_schedule_epochs: 50, patience: 10, intent_loss_coef: 0.45, max_grad_norm: 1.0, warmup_steps: 0,
+        weight_decay: 0.0, select_metric: mean_intent_slot}
+predict_test: false
+save_model: false

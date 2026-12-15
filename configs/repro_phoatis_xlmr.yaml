@@ -1,0 +1,8 @@
+phase: GD2-repro
+data: {name: phoatis}
+model: {type: transformer, pretrained: FacebookAI/xlm-roberta-base, dropout: 0.1, max_len: 128}
+# đúng script gốc: 50 epoch, KHÔNG dừng sớm, chọn checkpoint theo mean(intent, slot) trên dev
+train: {lr: 4.0e-5, batch_size: 32, eval_batch_size: 64, epochs: 50, intent_loss_coef: 0.45,
+        max_grad_norm: 1.0, warmup_steps: 0, weight_decay: 0.0, select_metric: mean_intent_slot}
+eval_test: true
+save_model: false

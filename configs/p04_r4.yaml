@@ -1,0 +1,37 @@
+# P0-4 R4 (docs/gd5_preregistration.md §1.4): S* = R0 nên R4 = g4_b2_sub0.5_noise0.5 + crf_lr 1e-3.
+# Chỉ thêm khóa crf_lr và predict_test: false; mọi thứ khác giữ nguyên R0.
+phase: P04
+data:
+  name: vnslu
+model:
+  type: transformer
+  pretrained: FacebookAI/xlm-roberta-base
+  dropout: 0.1
+  max_len: 128
+train:
+  lr: 4.0e-05
+  crf_lr: 1.0e-3          # LR riêng cho ma trận chuyển CRF (head giữ lr chung)
+  batch_size: 32
+  eval_batch_size: 64
+  epochs: 50
+  patience: 10
+  intent_loss_coef: 0.45
+  max_grad_norm: 1.0
+  warmup_steps: 0
+  weight_decay: 0.0
+  select_metric: mean_intent_slot
+predict_test: false
+save_model: true
+augment:
+  substitute:
+    p: 0.5
+  noise:
+    kinds:
+    - nodiac
+    - telex
+    - abbrev
+    rates:
+    - 0.1
+    - 0.3
+    - 0.5
+    q: 0.5

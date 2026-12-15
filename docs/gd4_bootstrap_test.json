@@ -1,0 +1,384 @@
+[
+ {
+  "A": [
+   "g4_b2_noise_q0.5",
+   "mixed_0.3",
+   "raw"
+  ],
+  "B": [
+   "b2_xlmr",
+   "mixed_0.3",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.20936570832668522,
+  "ci95": [
+   0.198804258370983,
+   0.21995612313129895
+  ],
+  "p_one_sided": 0.0001,
+  "family": "H1",
+  "label": "B: B2+B > B2, trộn 30%",
+  "holm_threshold": 0.005555555555555556,
+  "holm_reject": true
+ },
+ {
+  "A": [
+   "g4_b2_noise_q0.5",
+   "vilex_3x",
+   "raw"
+  ],
+  "B": [
+   "b2_xlmr",
+   "vilex_3x",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.03990053901348811,
+  "ci95": [
+   0.03407780821415049,
+   0.04583190898434018
+  ],
+  "p_one_sided": 0.0001,
+  "family": "H1",
+  "label": "B: nhiễu thật 3x, B2+B > B2",
+  "holm_threshold": 0.00625,
+  "holm_reject": true
+ },
+ {
+  "A": [
+   "g4_b2_noise_q0.5",
+   "vilex_3x",
+   "raw"
+  ],
+  "B": [
+   "b2_xlmr",
+   "vilex_3x",
+   "norm"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.025264300331077072,
+  "ci95": [
+   0.019844771204015923,
+   0.030842369598796306
+  ],
+  "p_one_sided": 0.0001,
+  "family": "H1",
+  "label": "B: B2+B > B2 sửa-trước, nhiễu thật 3x",
+  "holm_threshold": 0.0071428571428571435,
+  "holm_reject": true
+ },
+ {
+  "A": [
+   "g4_b2_sub_p0.5",
+   "swap_unseen",
+   "raw"
+  ],
+  "B": [
+   "b2_xlmr",
+   "swap_unseen",
+   "raw"
+  ],
+  "metric": "cf_ln",
+  "n_sent": 2262,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.055694815563728683,
+  "ci95": [
+   0.04737986597517797,
+   0.0639929715645092
+  ],
+  "p_one_sided": 0.0001,
+  "family": "H1",
+  "label": "A: B2+A > B2, swap-unseen chuẩn hóa độ dài",
+  "holm_threshold": 0.008333333333333333,
+  "holm_reject": true
+ },
+ {
+  "A": [
+   "g4_b2_sub0.5_noise0.5",
+   "swap_unseen",
+   "raw"
+  ],
+  "B": [
+   "g4_b2_noise_q0.5",
+   "swap_unseen",
+   "raw"
+  ],
+  "metric": "cf_ln",
+  "n_sent": 2262,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.06936721942803814,
+  "ci95": [
+   0.0610773851531045,
+   0.07774725852938008
+  ],
+  "p_one_sided": 0.0001,
+  "family": "H1",
+  "label": "A+B > B, swap-unseen (đóng góp của A)",
+  "holm_threshold": 0.01,
+  "holm_reject": true
+ },
+ {
+  "A": [
+   "g4_b2_sub0.5_noise0.5",
+   "mixed_0.3",
+   "raw"
+  ],
+  "B": [
+   "g4_b2_sub_p0.5",
+   "mixed_0.3",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.21943816067745248,
+  "ci95": [
+   0.20875527353198048,
+   0.22999627947495654
+  ],
+  "p_one_sided": 0.0001,
+  "family": "H1",
+  "label": "A+B > A, trộn 30% (đóng góp của B)",
+  "holm_threshold": 0.0125,
+  "holm_reject": true
+ },
+ {
+  "A": [
+   "g4_b3_noise_q0.5",
+   "mixed_0.3",
+   "raw"
+  ],
+  "B": [
+   "b3_phobert",
+   "mixed_0.3",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.18480702853215303,
+  "ci95": [
+   0.1744971864418125,
+   0.19508320827098646
+  ],
+  "p_one_sided": 0.0001,
+  "family": "H1",
+  "label": "B3+B > B3, trộn 30%",
+  "holm_threshold": 0.016666666666666666,
+  "holm_reject": true
+ },
+ {
+  "A": [
+   "g4_b1wd_noise_q0.5",
+   "mixed_0.3",
+   "raw"
+  ],
+  "B": [
+   "b1_bilstm_wd",
+   "mixed_0.3",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.040041307297070894,
+  "ci95": [
+   0.03362668349315881,
+   0.046451838260381885
+  ],
+  "p_one_sided": 0.0001,
+  "family": "H1",
+  "label": "B1wd+B > B1wd, trộn 30%",
+  "holm_threshold": 0.025,
+  "holm_reject": true
+ },
+ {
+  "A": [
+   "g4_b1wd_noise_q0.5",
+   "vilex_3x",
+   "raw"
+  ],
+  "B": [
+   "b1_bilstm_wd",
+   "vilex_3x",
+   "norm"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.0011201566150348397,
+  "ci95": [
+   -0.004631612647667221,
+   0.006890532685750082
+  ],
+  "p_one_sided": 0.3513,
+  "family": "H1",
+  "label": "B1wd+B > B1wd sửa-trước, nhiễu thật 3x",
+  "holm_threshold": 0.05,
+  "holm_reject": false
+ },
+ {
+  "A": [
+   "g4_b2_noise_q0.5",
+   "orig",
+   "raw"
+  ],
+  "B": [
+   "b2_xlmr",
+   "orig",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.0019472139453472481,
+  "ci95": [
+   -0.002766339809937435,
+   0.006693746814253428
+  ],
+  "p_one_sided": 0.2117,
+  "family": "drop",
+  "label": "B2+B so với B2, câu sạch"
+ },
+ {
+  "A": [
+   "g4_b2_sub_p0.5",
+   "orig",
+   "raw"
+  ],
+  "B": [
+   "b2_xlmr",
+   "orig",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.011259932604366085,
+  "ci95": [
+   0.006114915244271807,
+   0.016419706494740238
+  ],
+  "p_one_sided": 0.0001,
+  "family": "drop",
+  "label": "B2+A so với B2, câu sạch"
+ },
+ {
+  "A": [
+   "g4_b2_sub0.5_noise0.5",
+   "orig",
+   "raw"
+  ],
+  "B": [
+   "b2_xlmr",
+   "orig",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.014988441862832325,
+  "ci95": [
+   0.009675545365403673,
+   0.02030937735294131
+  ],
+  "p_one_sided": 0.0001,
+  "family": "drop",
+  "label": "B2+A+B so với B2, câu sạch"
+ },
+ {
+  "A": [
+   "g4_b3_noise_q0.5",
+   "orig",
+   "raw"
+  ],
+  "B": [
+   "b3_phobert",
+   "orig",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.008652827998221424,
+  "ci95": [
+   0.004223833544857433,
+   0.013051937028410546
+  ],
+  "p_one_sided": 0.0001,
+  "family": "drop",
+  "label": "B3+B so với B3, câu sạch"
+ },
+ {
+  "A": [
+   "g4_b1wd_noise_q0.5",
+   "orig",
+   "raw"
+  ],
+  "B": [
+   "b1_bilstm_wd",
+   "orig",
+   "raw"
+  ],
+  "metric": "slot_f1",
+  "n_sent": 2401,
+  "seeds": [
+   3,
+   3
+  ],
+  "diff": 0.005568086743330092,
+  "ci95": [
+   0.0010834152586131297,
+   0.00998589951191775
+  ],
+  "p_one_sided": 0.0082,
+  "family": "drop",
+  "label": "B1wd+B so với B1wd, câu sạch"
+ }
+]

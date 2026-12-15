@@ -1,0 +1,6 @@
+# GĐ3: đối chứng cho b1_bilstm_wd, chỉ đổi patience 5 -> 10 (không word dropout), để tách riêng tác dụng của word dropout
+phase: GD3
+# chọn từ lưới GĐ2 (08/12): lr 1e-3, hidden 128 có mean(intent,slot) dev cao nhất = 90.12
+data: {name: vnslu}
+model: {type: bilstm, emb_dim: 200, hidden: 128, layers: 2, dropout: 0.3, char_cnn: false}
+train: {lr: 0.001, batch_size: 32, epochs: 50, patience: 10, intent_loss_coef: 0.5, max_grad_norm: 5.0, select_metric: mean_intent_slot}

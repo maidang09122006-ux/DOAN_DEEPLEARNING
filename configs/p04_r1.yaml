@@ -1,0 +1,36 @@
+# P0-4 R1 (spec §3): ngân sách cố định 10 epoch, warmup 10%, giảm tuyến tính về 0, weight decay 0,01.
+# Gốc g4_b2_sub0.5_noise0.5 (R0); augmentation, mô hình, batch, LR đỉnh 4e-5 giữ nguyên.
+phase: P04
+data:
+  name: vnslu
+model:
+  type: transformer
+  pretrained: FacebookAI/xlm-roberta-base
+  dropout: 0.1
+  max_len: 128
+train:
+  lr: 4.0e-05
+  epochs: 10
+  patience: null          # tắt early stopping, vẫn giữ checkpoint tốt nhất theo select
+  warmup_ratio: 0.1       # 10% tổng bước của lịch (421 bước)
+  weight_decay: 0.01      # không áp cho bias, LayerNorm
+  batch_size: 32
+  eval_batch_size: 64
+  intent_loss_coef: 0.45
+  max_grad_norm: 1.0
+  select_metric: mean_intent_slot
+predict_test: false
+save_model: true
+augment:
+  substitute:
+    p: 0.5
+  noise:
+    kinds:
+    - nodiac
+    - telex
+    - abbrev
+    rates:
+    - 0.1
+    - 0.3
+    - 0.5
+    q: 0.5

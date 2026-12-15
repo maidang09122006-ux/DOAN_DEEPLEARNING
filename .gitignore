@@ -1,0 +1,32 @@
+# Dữ liệu không đưa lên GitHub (license chưa rõ)
+data/raw/
+data/processed/
+*.wav
+*.zip
+__pycache__/
+checkpoints/
+kaggle/bundle/
+kaggle/kernel_build/
+experiments/runs/*/model.pt
+data/external/
+data/natural_noise/
+
+# Kết quả thí nghiệm: chỉ giữ số liệu tổng hợp. Không đưa model, dự đoán (chứa câu của dataset) hay output Kaggle.
+experiments/kaggle/
+experiments/runs/*/*
+!experiments/runs/*/config.yaml
+!experiments/runs/*/metrics.json
+!experiments/runs/*/suite.json
+!experiments/runs/*/train_log.csv
+*.pt
+*.bin
+*.safetensors
+.pytest_cache/
+
+# Tài liệu kế hoạch, kiến thức nền và hướng dẫn nội bộ: chỉ giữ trên máy, không đưa lên repo
+00_KE_HOACH_v*.md
+01_KIEN_THUC_NEN.md
+docs/ke_hoach_nang_cap.md
+docs/phan_tich_yeu_cau_gv.md
+docs/kaggle_setup.md
+docs/email_license_draft.md

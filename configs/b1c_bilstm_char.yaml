@@ -1,0 +1,5 @@
+phase: GD2
+# chọn từ lưới GĐ2 (08/12): lr 1e-3, hidden 128 có mean(intent,slot) dev cao nhất = 90.12
+data: {name: vnslu}
+model: {type: bilstm, emb_dim: 200, hidden: 128, layers: 2, dropout: 0.3, char_cnn: true, char_dim: 50, char_filters: 50}
+train: {lr: 0.001, batch_size: 32, epochs: 50, patience: 5, intent_loss_coef: 0.5, max_grad_norm: 5.0, select_metric: mean_intent_slot}

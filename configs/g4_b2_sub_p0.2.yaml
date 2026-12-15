@@ -1,0 +1,24 @@
+# GĐ4 grid (docs/gd4_spec.md), seed 42. Giống b2_xlmr.yaml, chỉ thêm khối augment.
+phase: GD4
+data:
+  name: vnslu
+model:
+  type: transformer
+  pretrained: FacebookAI/xlm-roberta-base
+  dropout: 0.1
+  max_len: 128
+train:
+  lr: 4.0e-05
+  batch_size: 32
+  eval_batch_size: 64
+  epochs: 50
+  patience: 10
+  intent_loss_coef: 0.45
+  max_grad_norm: 1.0
+  warmup_steps: 0
+  weight_decay: 0.0
+  select_metric: mean_intent_slot
+save_model: true
+augment:
+  substitute:
+    p: 0.2

@@ -1,0 +1,4 @@
+phase: GD2-grid
+data: {name: vnslu}
+model: {type: bilstm, emb_dim: 200, hidden: 256, layers: 2, dropout: 0.3, char_cnn: false}
+train: {lr: 0.001, batch_size: 32, epochs: 50, patience: 5, intent_loss_coef: 0.5, max_grad_norm: 5.0, select_metric: mean_intent_slot}

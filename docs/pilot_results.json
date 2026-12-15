@@ -1,0 +1,78 @@
+{
+ "gazetteer|clean": {
+  "intent_acc": 0.9590106007067137,
+  "slot_f1": 0.5318374772589448,
+  "utt_acc": 0.16607773851590105,
+  "recall_by_group": {
+   "seen": 0.8142989786443825,
+   "partial": 0.0,
+   "new": 0.0
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.6774416993765874,
+  "f1_utt_has_unseen": 0.2534216335540838,
+  "n_utt_all_seen": 971,
+  "n_utt_has_unseen": 444
+ },
+ "crf|clean": {
+  "intent_acc": 0.9590106007067137,
+  "slot_f1": 0.8013896931094384,
+  "utt_acc": 0.6212014134275619,
+  "recall_by_group": {
+   "seen": 0.8551532033426184,
+   "partial": 0.48868778280542985,
+   "new": 0.225
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.8872136851261235,
+  "f1_utt_has_unseen": 0.6304849884526559,
+  "n_utt_all_seen": 971,
+  "n_utt_has_unseen": 444
+ },
+ "gazetteer|no_diacritics": {
+  "intent_acc": 0.3575971731448763,
+  "slot_f1": 0.11516626115166259,
+  "utt_acc": 0.01060070671378092,
+  "recall_by_group": {
+   "seen": 0.13184772516248838,
+   "partial": 0.0,
+   "new": 0.0
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.14937499999999998,
+  "f1_utt_has_unseen": 0.05196304849884526,
+  "n_utt_all_seen": 971,
+  "n_utt_has_unseen": 444
+ },
+ "crf|no_diacritics": {
+  "intent_acc": 0.3575971731448763,
+  "slot_f1": 0.22603485838779958,
+  "utt_acc": 0.03392226148409894,
+  "recall_by_group": {
+   "seen": 0.1680594243268338,
+   "partial": 0.11085972850678733,
+   "new": 0.05
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.24601175482787574,
+  "f1_utt_has_unseen": 0.18914728682170542,
+  "n_utt_all_seen": 971,
+  "n_utt_has_unseen": 444
+ }
+}

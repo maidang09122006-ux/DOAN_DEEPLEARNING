@@ -1,0 +1,3 @@
+phase: GD2
+data: {name: vnslu}
+model: {type: classic, lr_C: 10, c1: 0.05, c2: 0.05, max_iter: 150}

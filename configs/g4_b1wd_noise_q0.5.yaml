@@ -1,0 +1,7 @@
+# GĐ4 cấu hình cuối B1wd+B (CPU): giống b1_bilstm_wd.yaml + noise q0.5 (q chọn trên B2)
+phase: GD4
+data: {name: vnslu}
+model: {type: bilstm, emb_dim: 200, hidden: 128, layers: 2, dropout: 0.3, char_cnn: false, word_dropout: 0.1}
+train: {lr: 0.001, batch_size: 32, epochs: 50, patience: 10, intent_loss_coef: 0.5, max_grad_norm: 5.0, select_metric: mean_intent_slot}
+augment:
+  noise: {kinds: [nodiac, telex, abbrev], rates: [0.1, 0.3, 0.5], q: 0.5}
