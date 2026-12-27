@@ -11,7 +11,7 @@ import numpy as np
 
 
 def strict_spans(tags):
-    """IOB2 strict -> set((type, start, end_exclusive))."""
+    """IOB2 strict -> [(type, start, end_exclusive), ...]."""
     spans, cur = [], None
     for i, t in enumerate(list(tags) + ["O"]):
         if cur is not None and t == "I-" + cur[0]:

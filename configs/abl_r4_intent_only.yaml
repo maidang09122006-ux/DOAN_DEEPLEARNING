@@ -1,0 +1,37 @@
+# Ablation học chung / tách riêng trên mô hình cuối, dev only. Spec: docs/spec_ablation_cuoi.md mục 9.
+# R4 chỉ học intent. Clip = 1,0 / 0,45 vì loss đơn nhiệm bằng thành phần intent của loss joint chia cho 0,45.
+phase: ABL
+data:
+  name: vnslu
+model:
+  type: transformer
+  pretrained: FacebookAI/xlm-roberta-base
+  dropout: 0.1
+  max_len: 128
+train:
+  lr: 4.0e-05
+  crf_lr: 1.0e-3          # LR riêng cho ma trận chuyển CRF (head giữ lr chung)
+  batch_size: 32
+  eval_batch_size: 64
+  epochs: 50
+  patience: 10
+  intent_loss_coef: 1.0
+  max_grad_norm: 2.2222
+  warmup_steps: 0
+  weight_decay: 0.0
+  select_metric: intent_acc
+predict_test: false
+save_model: true
+augment:
+  substitute:
+    p: 0.5
+  noise:
+    kinds:
+    - nodiac
+    - telex
+    - abbrev
+    rates:
+    - 0.1
+    - 0.3
+    - 0.5
+    q: 0.5

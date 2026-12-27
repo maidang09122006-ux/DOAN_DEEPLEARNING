@@ -1,0 +1,7 @@
+# Kiểm tra độ nhạy, dev only. Spec: docs/spec_ablation_cuoi.md mục 8.
+# Transformer nhỏ, 2 lớp: warmup 10% rồi giảm tuyến tính về 0 sau 40 epoch, không early stopping.
+phase: ABL
+data: {name: vnslu}
+predict_test: false
+model: {type: small_transformer, emb_dim: 200, heads: 4, ffn: 512, layers: 2, dropout: 0.3, layer_dropout: 0.1, word_dropout: 0.1}
+train: {lr: 0.001, lr_schedule: linear, warmup_ratio: 0.1, batch_size: 32, epochs: 40, patience: null, intent_loss_coef: 0.5, max_grad_norm: 5.0, select_metric: mean_intent_slot}

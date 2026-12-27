@@ -5,7 +5,6 @@ Dùng cho chỉ số chọn A-sub / A-mask ở GĐ4 (gd4_spec §3.3) và ngưỡ
 
 Chạy:  python -I -X utf8 scripts/swap_lennorm.py <run_dir> [<run_dir> ...]
 """
-import json
 import sys
 from collections import Counter
 from pathlib import Path

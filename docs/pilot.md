@@ -49,7 +49,7 @@ Ngưỡng đặt ra: Slot F1 ở nhóm unseen thấp hơn nhóm seen từ 5 đi�
   - Ở train, 7 intent điều khiển thiết bị chiếm khoảng 61%.
   - Dev và test có nhiều câu thuộc các miền khác hơn, ví dụ *gợi ý phim*: train 3,0%, dev 6,4%, test 7,5%.
 - **Test "khó" hơn về cấu trúc:** trung bình 2,19 slot/câu so với 1,49 ở train, và câu dài hơn (p95 = 24 so với 19 âm tiết).
-- **Hệ quả [ĐX]:** độ khó của test VN-SLU đến từ **ít nhất 3 nguồn**: value shift, label shift, và câu nhiều slot hơn. Báo cáo cần tách riêng từng nguồn, ví dụ báo kết quả theo miền và theo số slot/câu. Đây là phân tích đúng tinh thần Chương 4 (distribution shift).
+- **Hệ quả [ĐX]:** độ khó của test VN-SLU đến từ **ít nhất 3 nguồn**: value shift, label shift, và câu nhiều slot hơn. Báo cáo cần tách riêng từng nguồn, ví dụ báo kết quả theo miền và theo số slot/câu.
 - **Intent gần chạm trần:** riêng TF-IDF đã đạt 95,9. Phần đáng nghiên cứu nằm ở **slot và Utt Acc** (hiện 62,1).
 
 ## 5. Tài nguyên tính toán [KC]

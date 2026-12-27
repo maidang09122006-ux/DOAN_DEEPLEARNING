@@ -325,7 +325,9 @@ def test_u6b_update_ratio_known_delta():
 # ---------------------------------------------------------------- U7
 def test_u7_crf_stats_matches_t2():
     runs = sorted(glob.glob(str(ROOT / "experiments/runs/b1_bilstm_wd_s42_*/model.pt")))
-    assert runs, "thiếu checkpoint B1wd seed 42"
+    if not runs:                                       # clone mới: repo không chứa checkpoint
+        import pytest
+        pytest.skip("cần checkpoint B1wd seed 42")
     d = Path(runs[0]).parent
     sd = torch.load(runs[0], map_location="cpu", weights_only=True)
     tags = json.loads((d / "labels.json").read_text(encoding="utf-8"))["tags"]
@@ -357,7 +359,15 @@ def test_patience_semantics():
 
 if __name__ == "__main__":
     tests = [(k, v) for k, v in sorted(globals().items()) if k.startswith("test_")]
+    n = 0
     for k, fn in tests:
-        fn()
+        try:
+            fn()
+        except BaseException as e:
+            if type(e).__name__ != "Skipped":          # pytest.skip
+                raise
+            print("SKIP", k, e)
+            continue
+        n += 1
         print("PASS", k)
-    print(f"{len(tests)}/{len(tests)} PASS")
+    print(f"{n}/{len(tests)} PASS")

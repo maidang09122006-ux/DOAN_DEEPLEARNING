@@ -11,8 +11,19 @@ experiments/runs/*/model.pt
 data/external/
 data/natural_noise/
 
-# Kết quả thí nghiệm: chỉ giữ số liệu tổng hợp. Không đưa model, dự đoán (chứa câu của dataset) hay output Kaggle.
-experiments/kaggle/
+# Kết quả thí nghiệm: chỉ giữ số liệu tổng hợp (config, metric, log huấn luyện). Không đưa model hay dự đoán.
+# Run trên Kaggle: mở từng cấp thư mục để giữ đúng 5 loại file nhỏ, mọi thứ khác bị bỏ qua.
+experiments/kaggle/*/*
+!experiments/kaggle/*/unz/
+experiments/kaggle/*/unz/*
+!experiments/kaggle/*/unz/runs/
+experiments/kaggle/*/unz/runs/*/*
+!experiments/kaggle/*/unz/runs/*/config.yaml
+!experiments/kaggle/*/unz/runs/*/metrics.json
+!experiments/kaggle/*/unz/runs/*/suite.json
+!experiments/kaggle/*/unz/runs/*/train_log.csv
+!experiments/kaggle/*/unz/runs/*/env.json
+experiments/kaggle/ds201-p07-test/
 experiments/runs/*/*
 !experiments/runs/*/config.yaml
 !experiments/runs/*/metrics.json
@@ -31,3 +42,4 @@ docs/phan_tich_yeu_cau_gv.md
 docs/ke_hoach_hoan_thanh.md
 docs/kaggle_setup.md
 docs/email_license_draft.md
+docs/lo_trinh_hieu_do_an.md

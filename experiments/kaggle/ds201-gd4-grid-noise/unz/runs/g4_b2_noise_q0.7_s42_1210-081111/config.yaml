@@ -1,0 +1,33 @@
+_max_steps: 0
+_seed: 42
+augment:
+  noise:
+    kinds:
+    - nodiac
+    - telex
+    - abbrev
+    q: 0.7
+    rates:
+    - 0.1
+    - 0.3
+    - 0.5
+data:
+  name: vnslu
+model:
+  dropout: 0.1
+  max_len: 128
+  pretrained: FacebookAI/xlm-roberta-base
+  type: transformer
+phase: GD4
+save_model: true
+train:
+  batch_size: 32
+  epochs: 50
+  eval_batch_size: 64
+  intent_loss_coef: 0.45
+  lr: 4.0e-05
+  max_grad_norm: 1.0
+  patience: 10
+  select_metric: mean_intent_slot
+  warmup_steps: 0
+  weight_decay: 0.0

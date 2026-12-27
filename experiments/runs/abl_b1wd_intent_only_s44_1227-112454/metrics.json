@@ -1,0 +1,87 @@
+{
+ "train_sec": 3395.4,
+ "dev": {
+  "n": 1415,
+  "intent_acc": 0.9554770318021202,
+  "slot_p": 0.000615839389087326,
+  "slot_r": 0.0018684603886397607,
+  "slot_f1": 0.0009263547938860583,
+  "utt_acc": 0.0,
+  "mean_intent_slot": 0.4782016932980031,
+  "slot_f1_by_nslots": {
+   "1": 0.0016220600162206004,
+   "2": 0.001132930513595166,
+   "3+": 0.0
+  },
+  "n_by_nslots": {
+   "1": 493,
+   "2": 655,
+   "3+": 267
+  },
+  "slot_f1_by_domain": {
+   "assistant": 0.001022364217252396,
+   "smarthome": 0.0006734006734006733
+  },
+  "intent_acc_by_domain": {
+   "assistant": 0.9622266401590457,
+   "smarthome": 0.9388753056234719
+  },
+  "recall_by_group": {
+   "seen": 0.001392757660167131,
+   "partial": 0.0022624434389140274,
+   "new": 0.0125
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.0005733944954128441,
+  "n_utt_all_seen": 971,
+  "f1_utt_has_unseen": 0.0015710919088766694,
+  "n_utt_has_unseen": 444,
+  "gap_seen_minus_unseen": -0.0009976974134638253
+ },
+ "dev_nodiac": {
+  "n": 1415,
+  "intent_acc": 0.31095406360424027,
+  "slot_p": 0.0003447087211306446,
+  "slot_r": 0.0014947683109118087,
+  "slot_f1": 0.0005602240896358544,
+  "utt_acc": 0.0,
+  "mean_intent_slot": 0.15575714384693806,
+  "slot_f1_by_nslots": {
+   "1": 0.0,
+   "2": 0.0008713331397037467,
+   "3+": 0.0005372011818426001
+  },
+  "n_by_nslots": {
+   "1": 493,
+   "2": 655,
+   "3+": 267
+  },
+  "slot_f1_by_domain": {
+   "assistant": 0.0007762468464971862,
+   "smarthome": 0.0
+  },
+  "intent_acc_by_domain": {
+   "assistant": 0.33697813121272363,
+   "smarthome": 0.2469437652811736
+  },
+  "recall_by_group": {
+   "seen": 0.0018570102135561746,
+   "partial": 0.0,
+   "new": 0.0
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.00043052416316865784,
+  "n_utt_all_seen": 971,
+  "f1_utt_has_unseen": 0.0008017638805371818,
+  "n_utt_has_unseen": 444,
+  "gap_seen_minus_unseen": -0.000371239717368524
+ }
+}

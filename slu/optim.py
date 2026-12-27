@@ -1,8 +1,8 @@
 """P0-B: chia nhóm tham số, dựng optimizer + lịch LR. Spec: docs/spec_p0b_instrumentation.md §3–4.
 
 Bốn nhóm logic, mỗi tham số thuộc ĐÚNG một nhóm (tên lạ -> báo lỗi, để B4 phải khai báo nhóm của mình):
-  embedding  emb.*            | enc.embeddings.*
-  encoder    lstm.*, char.*   | enc.encoder.*, enc.pooler.*
+  embedding  emb.*            | enc.embeddings.*              | pos.*, emb_ln.* (Transformer nhỏ, ablation A3)
+  encoder    lstm.*, char.*   | enc.encoder.*, enc.pooler.*   | layers.*          (Transformer nhỏ)
   head       att_W/att_v, intent_head, slot_head
   crf        crf.*
 Khi không bật tùy chọn mới (head_lr, crf_lr, llrd, weight_decay > 0), mọi nhóm có cùng LR và weight decay 0:
@@ -15,13 +15,13 @@ import torch
 
 GROUPS = ("embedding", "encoder", "head", "crf")
 _PREFIX = {
-    "embedding": ("emb.", "enc.embeddings."),
-    "encoder": ("lstm.", "char.", "enc.encoder.", "enc.pooler."),
+    "embedding": ("emb.", "enc.embeddings.", "pos.", "emb_ln."),
+    "encoder": ("lstm.", "char.", "enc.encoder.", "enc.pooler.", "layers."),
     "head": ("att_W.", "att_v.", "intent_head.", "slot_head."),
     "crf": ("crf.",),
 }
 _LAYER = re.compile(r"^enc\.encoder\.layer\.(\d+)\.")
-_TF_ONLY = ("warmup_ratio", "llrd", "lr_schedule_epochs")   # chỉ có nghĩa khi có lịch LR (Transformer)
+_SCHED_ONLY = ("warmup_ratio", "lr_schedule_epochs")         # chỉ có nghĩa khi có lịch LR
 
 
 def group_of(name):
@@ -59,15 +59,17 @@ def _lr_scale(name, gamma, n_layers):
 
 
 def param_groups(model, tr, transformer):
-    """Danh sách param group cho torch.optim. Mỗi group mang thêm khóa 'group' (tên nhóm logic) để ghi log."""
+    """Danh sách param group cho torch.optim. Mỗi group mang thêm khóa 'group' (tên nhóm logic) để ghi log.
+    transformer=False (B1, Transformer nhỏ): Adam LR hằng, trừ khi bật lr_schedule: linear."""
     lr = tr["lr"]
     head_lr = lr if tr.get("head_lr") is None else tr["head_lr"]
     crf_lr = head_lr if tr.get("crf_lr") is None else tr["crf_lr"]
     gamma = tr.get("llrd")
     if not transformer:
-        bad = [k for k in _TF_ONLY if tr.get(k) is not None]
+        bad = [k for k in ("llrd",) + (() if tr.get("lr_schedule") == "linear" else _SCHED_ONLY) if tr.get(k) is not None]
         if bad:
-            raise ValueError(f"{bad} chỉ dùng cho model.type = transformer (B1 dùng Adam LR hằng, không có lịch LR)")
+            raise ValueError(f"{bad} chỉ dùng cho model.type = transformer (mô hình khác dùng Adam LR hằng, "
+                             "muốn có lịch LR phải đặt lr_schedule: linear; llrd thì không hỗ trợ)")
     wd = tr.get("weight_decay", 0.0) or 0.0
     nd = no_decay_names(model) if tr.get("wd_exclude_bias_norm", True) else set()
     named = [(n, p) for n, p in model.named_parameters() if p.requires_grad]
@@ -85,7 +87,8 @@ def build_optimizer(cfg, model, n_batches):
     """Transformer: AdamW(eps 1e-8) + get_linear_schedule_with_warmup, như train.py cũ.
     Khác: lịch tính theo lr_schedule_epochs (mặc định = epochs); warmup_ratio (nếu có) thay warmup_steps,
     số bước warmup = ceil(ratio × tổng bước của lịch), giống HF Trainer.
-    Còn lại (B1): Adam LR hằng, không scheduler, như cũ.
+    Còn lại (B1, Transformer nhỏ): Adam LR hằng, không scheduler, như cũ. lr_schedule: linear thì thêm đúng lịch
+    tuyến tính ở trên cho Adam (kiểm tra độ nhạy, docs/spec_ablation_cuoi.md mục 8).
     Trả về (optimizer, scheduler hoặc None, info dict để ghi env.json)."""
     tr = cfg["train"]
     transformer = cfg["model"]["type"] == "transformer"
@@ -94,17 +97,20 @@ def build_optimizer(cfg, model, n_batches):
         {"group": g["group"], "lr": g["lr"], "weight_decay": g["weight_decay"], "n_tensors": len(g["params"]),
          "n_params": sum(p.numel() for p in g["params"])} for g in groups]}
     if transformer:
-        from transformers import get_linear_schedule_with_warmup
         opt = torch.optim.AdamW(groups, lr=tr["lr"], eps=1e-8, weight_decay=tr.get("weight_decay", 0.0))
+    else:
+        opt = torch.optim.Adam(groups, lr=tr["lr"])
+    info["optimizer"] = type(opt).__name__
+    if transformer or tr.get("lr_schedule") == "linear":
+        from transformers import get_linear_schedule_with_warmup
         total = (tr.get("lr_schedule_epochs") or tr["epochs"]) * n_batches
         warmup = (math.ceil(round(tr["warmup_ratio"] * total, 9)) if tr.get("warmup_ratio") is not None
                   else tr.get("warmup_steps", 0))        # round: 0,15 × 20 = 3,0000000000000004 -> 3, không phải 4
         sched = get_linear_schedule_with_warmup(opt, warmup, total)
-        info.update(optimizer="AdamW", schedule="linear", warmup_steps=warmup, schedule_steps=total)
+        info.update(schedule="linear", warmup_steps=warmup, schedule_steps=total)
     else:
-        opt = torch.optim.Adam(groups, lr=tr["lr"])
         sched = None
-        info.update(optimizer="Adam", schedule="constant")
+        info.update(schedule="constant")
     return opt, sched, info
 
 

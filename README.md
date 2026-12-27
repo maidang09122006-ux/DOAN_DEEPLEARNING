@@ -1,4 +1,4 @@
-# Hiểu câu lệnh tiếng Việt: Intent Detection + Slot Filling và độ bền của mô hình
+# Hiểu câu lệnh tiếng Việt: mô hình học sâu cho Intent Detection + Slot Filling
 
 Đồ án môn **DS201 – Deep Learning trong Khoa học Dữ liệu**, Trường ĐH Công nghệ Thông tin (UIT – ĐHQG-HCM).
 
@@ -9,10 +9,11 @@ Bài toán **Spoken Language Understanding (SLU)** trên văn bản tiếng Vi�
 
 Ví dụ: *"bật đèn phòng khách lúc 7 giờ tối"*. Intent là `bật thiết bị`. Slot: `đèn` là `device`, `phòng khách` là `living_space`, `7 giờ tối` là `time_at`.
 
-Trọng tâm của đồ án là **độ bền (robustness)** dưới dịch chuyển phân phối, theo hai trục:
+Đồ án tập trung vào **các mô hình học sâu và quá trình huấn luyện chúng**:
 
-- **Trục A, value shift:** mô hình có nhận ra giá trị slot chưa từng gặp khi huấn luyện không?
-- **Trục B, văn bản nhiễu:** mô hình có chịu được câu mất dấu, gõ Telex, viết tắt, hay nhiễu theo mẫu người thật (ViLexNorm) không?
+- **Mô hình:** BiLSTM + attention + CRF và một Transformer nhỏ (đều tự cài), XLM-R + CRF và PhoBERT + CRF, trên cùng một khung joint.
+- **Huấn luyện:** theo dõi hội tụ, gradient, ma trận chuyển của CRF; ghi lại các sự cố huấn luyện và cách sửa (vector `<unk>` không được học, CRF không được học vì learning rate quá nhỏ).
+- **Tổng quát hóa:** vì dev/test lệch phân phối so với train, mô hình được đánh giá thêm trên giá trị slot chưa gặp và văn bản nhiễu (mất dấu, gõ Telex, viết tắt, nhiễu theo mẫu người thật từ ViLexNorm). Hai cách augmentation khi huấn luyện được dùng để cải thiện hai điểm yếu này.
 
 ## Kết quả chính
 
@@ -24,18 +25,36 @@ Trọng tâm của đồ án là **độ bền (robustness)** dưới dịch chu
 | B2 + huấn luyện chống nhiễu (B) | 82,0 ± 0,3 | 80,3 ± 0,9 | 71,8 ± 2,5 | 80,5 ± 0,3 | 70,4 ± 0,7 |
 | B2 + thay giá trị slot (A) | 83,0 ± 0,4 | 59,9 ± 0,8 | 13,0 ± 1,5 | 77,1 ± 1,5 | 75,8 ± 1,3 |
 | **B2 + A + B** | **83,3 ± 0,1** | **81,8 ± 0,2** | 75,3 ± 1,5 | **81,3 ± 0,3** | **77,3 ± 0,9** |
+| B2 + A + B + LR riêng cho CRF (R4, mô hình cuối) | 83,5 ± 0,3 | 81,5 ± 0,9 | 73,1 ± 2,7 | 81,3 ± 0,1 | 76,6 ± 1,7 |
 | PhoBERT + CRF (B3 gốc) | 81,2 ± 0,3 | 59,4 ± 1,1 | 13,7 ± 1,3 | 74,2 ± 0,4 | 70,5 ± 0,6 |
-| BiLSTM + attention + CRF (B1) | 79,6 ± 0,3 | 70,3 ± 0,7 | 25,1 ± 0,7 | 75,0 ± 0,5 | 59,3 ± 0,4 |
+| BiLSTM + attention + CRF, có word dropout (B1wd) | 79,6 ± 0,3 | 70,3 ± 0,7 | 25,1 ± 0,7 | 75,0 ± 0,5 | 59,3 ± 0,4 |
 
 \* Recall trên các span được thay bằng giá trị chưa gặp, đã chuẩn hóa theo độ dài span.
 
 Ba điểm rút ra:
 
-1. Mô hình **thuộc lòng giá trị slot**. Gặp giá trị lạ, recall tụt khoảng 8–9 điểm ở Transformer, 14–16 điểm ở BiLSTM và 22 điểm ở CRF.
+1. Mô hình **thuộc lòng giá trị slot**. Trên dev, khi gặp giá trị lạ, recall tụt khoảng 8–9 điểm ở XLM-R và PhoBERT, 14–16 điểm ở BiLSTM và 22 điểm ở B0.
 2. Mô hình pretrained **rất mong manh với văn bản bẩn**. Chèn nhiễu khi huấn luyện đưa XLM-R từ 59,4 lên 80,3 ở nhiễu trộn 30%. Trên nhiễu theo mẫu người thật, cách này hơn hướng "sửa câu trước rồi mới hiểu" khoảng 2,5 điểm (bootstrap, có ý nghĩa thống kê).
 3. Hai kỹ thuật **bổ trợ nhau**: ghép lại cho mô hình tốt nhất ở gần như mọi tập.
 
-Chi tiết xem [`docs/bao_cao_tong_hop.md`](docs/bao_cao_tong_hop.md) và [`docs/gd4_results.md`](docs/gd4_results.md).
+Mô hình cuối (XLM-R + CRF, augmentation A + B, learning rate riêng cho CRF) đạt trên test: Intent Acc 96,2, Slot F1 83,5, Utt Acc 66,2. Chi tiết xem [`docs/gd4_results.md`](docs/gd4_results.md) và [`docs/p04_results.md`](docs/p04_results.md).
+
+### Phần hơn đến từ đâu
+
+Ba ablation huấn luyện lại từ đầu, trên **dev**, 3 seed, Slot F1. Khoảng tin cậy từ paired bootstrap theo câu.
+
+| So sánh | Hiệu Slot F1 | KTC 95% | Kết luận |
+|---|---|---|---|
+| Học chung − hai mô hình tách riêng (BiLSTM) | −0,24 | [−0,75; +0,25] | Chưa phân biệt được |
+| Có CRF − không CRF (BiLSTM) | **+1,49** | [+0,98; +2,01] | CRF tốt hơn |
+| BiLSTM − Transformer nhỏ tự cài | +0,45 | [−0,29; +1,16] | Chưa phân biệt được |
+| XLM-R − Transformer nhỏ tự cài | **+2,48** | [+1,71; +3,25] | XLM-R tốt hơn |
+
+Riêng kiến trúc Transformer không giải thích được phần hơn của XLM-R. Phép so này không tách được pretraining khỏi kích thước mô hình.
+
+Kiểm tra thêm (không đăng ký trước): khi Transformer nhỏ được huấn luyện với lịch learning rate khác (đỉnh 1e-3, warmup rồi giảm dần), Slot F1 của nó tăng 0,93 điểm và khoảng cách với XLM-R còn 1,55 điểm [+0,79; +2,32]. Không kết luận nào trong bảng bị đảo.
+
+ Thiết kế và cách đọc: [`docs/spec_ablation_cuoi.md`](docs/spec_ablation_cuoi.md).
 
 ## Mô hình
 
@@ -45,6 +64,7 @@ Chi tiết xem [`docs/bao_cao_tong_hop.md`](docs/bao_cao_tong_hop.md) và [`docs
 | B1 | BiLSTM + attention + CRF (Liu & Lane, 2016); B1+char thêm char-CNN | `slu/models/bilstm.py` |
 | B2 | XLM-RoBERTa-base + CRF (kiểu JointBERT) | `slu/models/transformer.py` |
 | B3 | PhoBERT-base + CRF | `slu/models/transformer.py` |
+| – | Transformer encoder nhỏ, tự cài (2 lớp, 200 chiều, 4 head) + CRF, chỉ dùng cho ablation | `slu/models/small_transformer.py` |
 
 - Lớp CRF tự cài đặt trong `slu/crf.py`.
 - Loss chung có dạng `c · CE_intent + (1 − c) · NLL_CRF`.
@@ -90,23 +110,37 @@ python -I -X utf8 scripts/prepare_phoatis.py           # tùy chọn: tái lập
 
 # 2. Sinh các tập đánh giá độ bền (nhiễu, value swap...), chỉ sinh một lần
 python -I -X utf8 scripts/make_eval_sets.py --split dev
+python -I -X utf8 scripts/make_eval_sets.py --split test   # chỉ sinh file, không chấm; make_vilex_sets.py cần cả hai
 python -I -X utf8 scripts/make_vilex_sets.py
+python -I -X utf8 scripts/normalize_baseline.py --split dev   # câu đã sửa trước, cho cách so sánh "sửa câu trước rồi mới hiểu"
 
 # 3. Huấn luyện + đánh giá một cấu hình, một seed (seed 42/43/44)
 python -I -X utf8 train.py --config configs/b1_bilstm_wd.yaml --seed 42 --no_test
-python -I -X utf8 train.py --config configs/g4_b2_sub0.5_noise0.5.yaml --seed 42 --no_test
+python -I -X utf8 train.py --config configs/p04_r4.yaml --seed 42 --no_test        # mô hình cuối, cần GPU
 
 # 4. Chấm một run trên toàn bộ các tập đánh giá
 python -I -X utf8 scripts/eval_suite.py --run experiments/runs/<run_id>
+python -I -X utf8 scripts/eval_suite.py --run experiments/runs/<run_id> --split dev_norm   # cần cho bước 5, chỉ với các mô hình gốc
 
 # 5. So sánh có ý nghĩa thống kê (paired bootstrap 10.000 lần, hiệu chỉnh Holm)
 python -I -X utf8 scripts/bootstrap_gd4.py
 
-# Unit test
+# 6. Ba ablation cuối trên CPU: huấn luyện 15 lượt rồi phân tích
+bash scripts/run_cpu_ablation.sh
+python -I -X utf8 scripts/ablation_analysis.py
+python -I -X utf8 scripts/ablation_analysis.py --edge   # kiểm tra learning rate, cần thêm các run edge_* (mục 8 của docs/spec_ablation_cuoi.md)
+
+# 7. Phân tích lỗi trên dev
+python -I -X utf8 scripts/error_analysis_dev.py
+python -I -X utf8 scripts/train_dev_gap.py        # điểm khớp train so với dev, theo miền
+python -I -X utf8 scripts/seed_vote_dev.py        # gộp 3 seed bằng bỏ phiếu
+
+# Unit test (một test cần checkpoint, tự bỏ qua nếu máy không có)
 python -m pytest tests
 ```
 
-- Mỗi run ghi vào `experiments/runs/<run_id>/` các file `config.yaml`, `metrics.json`, `train_log.csv` và các file dự đoán. Mọi run đều được ghi thêm một dòng vào `experiments/log.csv`.
+- Mỗi run ghi vào `experiments/runs/<run_id>/` các file `config.yaml`, `metrics.json`, `train_log.csv` và các file dự đoán. Kết quả của mọi run hoàn tất đều có trong `experiments/log.csv`.
+- Bước 5, 6 và 7 cần thư mục run có file dự đoán, và các file này không có trong repo. Đừng chạy bước 5 trên máy chưa có run: script sẽ ghi bảng rỗng đè lên kết quả trong `docs/`.
 - Huấn luyện trên Kaggle GPU dùng hai script:
   - `kaggle/build_bundle.sh` đóng gói code và dữ liệu thành dataset **private**;
   - `kaggle/push_kernel.sh` đẩy notebook chạy danh sách job.
@@ -122,11 +156,11 @@ python -m pytest tests
 ```
 ├── train.py                  # huấn luyện + đánh giá một cấu hình, một seed
 ├── slu/                      # thư viện chính: dữ liệu, metric, CRF, mô hình, nhiễu, augmentation, optimizer
-├── configs/                  # cấu hình YAML cho mọi thí nghiệm (b*, g4_*, p04_*, ...)
+├── configs/                  # cấu hình YAML cho mọi thí nghiệm (b*, g4_*, p04_*, abl_*, edge_*, ...)
 ├── scripts/                  # tiền xử lý, sinh tập đánh giá, chấm suite, bootstrap, vẽ hình, phân tích
 ├── tests/                    # unit test (CRF, metric, nhiễu, augmentation, optimizer)
 ├── kaggle/                   # đóng gói dữ liệu private, kernel chạy GPU
-├── experiments/              # log.csv + số liệu từng run (không gồm model và file dự đoán)
+├── experiments/              # log.csv + số liệu từng run, run Kaggle ở kaggle/*/unz/runs/ (không gồm model và file dự đoán)
 ├── docs/                     # spec từng giai đoạn, kết quả, bảng, hình (docs/fig/)
 └── data/README.md            # mô tả dữ liệu (bản thân dữ liệu không có trong repo)
 ```
@@ -135,12 +169,14 @@ python -m pytest tests
 
 | File | Nội dung |
 |---|---|
-| `docs/bao_cao_tong_hop.md` | Báo cáo tổng hợp toàn đồ án |
-| `docs/chuong2_mo_hinh.md` | Chương mô hình: kiến trúc và quá trình huấn luyện |
+| `docs/bao_cao_tong_hop.md` | Tổng hợp toàn đồ án theo giai đoạn, đọc file này trước |
 | `docs/gd{1..4}_spec.md`, `docs/gd{2..4}_results.md` | Đặc tả và kết quả từng giai đoạn |
+| `docs/spec_ablation_cuoi.md`, `docs/ablation_cuoi.json` | Ba ablation cuối: joint, CRF, kiến trúc |
+| `docs/phan_tich_loi_dev.md` | Phân tích lỗi trên dev, gồm cả mô hình cuối |
 | `docs/training_dynamics.md`, `docs/p0b_results.md` | Phân tích quá trình huấn luyện |
-| `docs/spec_p04_lr_schedule.md`, `docs/p04_tables.md` | Thí nghiệm lịch learning rate và LR riêng cho CRF |
+| `docs/spec_p04_lr_schedule.md`, `docs/p04_results.md`, `docs/p04_tables.md` | Thí nghiệm lịch learning rate và LR riêng cho CRF |
 | `docs/gd5_preregistration.md` | Đăng ký trước luật chọn cấu hình |
+| `docs/chuong*.md` | Bản nháp viết **trước** ba ablation cuối, chỉ là tư liệu cho báo cáo. Khi lệch nhau thì theo các file kết quả ở trên |
 
 ## Tài liệu tham khảo dữ liệu và mô hình
 

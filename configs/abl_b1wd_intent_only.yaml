@@ -1,0 +1,7 @@
+# Ablation cuối, dev only. Spec: docs/spec_ablation_cuoi.md
+# A1: chỉ học intent. Clip 10 vì loss đơn nhiệm gấp đôi thành phần tương ứng trong loss joint.
+phase: ABL
+data: {name: vnslu}
+predict_test: false
+model: {type: bilstm, emb_dim: 200, hidden: 128, layers: 2, dropout: 0.3, char_cnn: false, word_dropout: 0.1}
+train: {lr: 0.001, batch_size: 32, epochs: 50, patience: 10, intent_loss_coef: 1.0, max_grad_norm: 10.0, select_metric: intent_acc}

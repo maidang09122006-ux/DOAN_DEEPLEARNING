@@ -55,7 +55,7 @@ Embedding = `emb.*` / `enc.embeddings.*`; encoder = BiLSTM (+ char-CNN) hoặc c
 
 ## T4. Lịch LR tại checkpoint được giữ
 
-Tính lại từ code + config (`get_linear_schedule_with_warmup`, warmup 0, tổng 50 × 421 bước; B1 LR hằng). Σ lr = tổng LR qua các bước. Với Adam, mỗi bước thường dịch một tham số không quá cỡ lr (xấu nhất ≈ (1−β1)/√(1−β2)·lr ≈ 3,2·lr), nên Σ lr là thước đo cỡ của quãng đường tối đa một tham số có thể đi.
+Tính lại từ code + config (`get_linear_schedule_with_warmup`, warmup 0, tổng 50 × 421 bước; B1 LR hằng). Σ lr = tổng LR qua các bước. Với Adam, mỗi bước thường dịch một tham số không quá cỡ lr (gradient không đổi thì đúng bằng lr), nên Σ lr là thước đo cỡ của quãng đường một tham số có thể đi.
 
 | Họ | Seed | Best epoch | Epoch đã chạy | LR tại best (% đỉnh) | Σ lr tới best | Σ lr tới hết run |
 |---|---|---|---|---|---|---|

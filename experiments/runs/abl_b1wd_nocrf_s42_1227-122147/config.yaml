@@ -1,0 +1,24 @@
+_max_steps: 0
+_predict_test: false
+_seed: 42
+data:
+  name: vnslu
+model:
+  char_cnn: false
+  dropout: 0.3
+  emb_dim: 200
+  hidden: 128
+  layers: 2
+  type: bilstm
+  use_crf: false
+  word_dropout: 0.1
+phase: ABL
+predict_test: false
+train:
+  batch_size: 32
+  epochs: 50
+  intent_loss_coef: 0.5
+  lr: 0.001
+  max_grad_norm: 5.0
+  patience: 10
+  select_metric: mean_intent_slot

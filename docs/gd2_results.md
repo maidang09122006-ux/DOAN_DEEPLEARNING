@@ -78,7 +78,7 @@ Số mẫu ở dev: 2.154 slot seen, 442 partial, **80 new**. Nhóm new rất nh
 
 Ghi chú:
 - **[Rà soát 09/12]** "Utt Acc" của mình tính là intent đúng và mọi span đúng. Paper tính Sentence Acc bằng cách khớp **toàn bộ chuỗi nhãn**. Tính lại theo cách của paper được 84,77 / 86,00 / 85,55, trung bình 85,44, vẫn khớp với 85,39. Kết luận của Gate G2 không đổi.
-- Paper báo cáo trung bình qua nhiều lần chạy với các seed khác nhau [Nhớ: 5 lần, chưa kiểm lại]. Mình chạy 3 seed, nên so sánh ở mức "nằm trong dao động" là hợp lý.
+- Paper báo cáo trung bình qua nhiều lần chạy với các seed khác nhau [KC 19/12: 5 seed, theo Dao và cs. 2021]. Mình chạy 3 seed, nên so sánh ở mức "nằm trong dao động" là hợp lý.
 - PhoATIS gốc vốn có dấu. Khi bỏ dấu, Intent còn 69 và Slot F1 chỉ còn 8. Như vậy kể cả XLM-R dùng tokenizer subword cũng **sụp với văn bản không dấu** nếu chỉ học trên dữ liệu sạch. Đây là thêm một bằng chứng cho trục B: kiến trúc mạnh hơn thôi chưa giải quyết được vấn đề.
 
 ## 7. B2 (XLM-R) và B3 (PhoBERT) trên VN-SLU, dev (08/12/2026)
@@ -111,5 +111,5 @@ Huấn luyện: B2 dừng sớm ở 18–36 epoch (best epoch 26, 9, 8); B3 dừ
 6. **Khác biệt về cấu hình khi so sánh:** B2/B3 dùng patience 10, B1 dùng patience 5. Chênh lệch lớn nên không ảnh hưởng thứ tự, nhưng khi viết báo cáo phải ghi rõ.
 
 ## 8. Còn chờ
-- Chấm test và chẩn đoán sâu: GĐ3 (`docs/gd3_spec.md`, chờ duyệt).
+- Chấm test và chẩn đoán sâu: GĐ3 (`docs/gd3_spec.md`, kết quả ở `docs/gd3_results.md`).
 - B3: kể cả khi đoán đúng 100% ở mức từ, Slot F1 trên dev sau khi chuyển về mức âm tiết cũng chỉ đạt tối đa **97,9**, vì ranh giới từ cắt ngang span. Con số này sẽ được ghi cạnh kết quả của B3.

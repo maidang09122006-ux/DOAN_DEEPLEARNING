@@ -1,4 +1,4 @@
-"""GĐ3 §7: paired bootstrap theo câu (Dror et al. 2018 [Nhớ]), 10.000 lần lấy mẫu lại.
+"""GĐ3 §7: paired bootstrap theo câu (Dror et al. 2018), 10.000 lần lấy mẫu lại.
 
 Mỗi lần lấy mẫu: cùng một bộ chỉ số câu cho cả hai phía; metric tính cho TỪNG seed rồi lấy trung bình
 qua seed của mỗi phía; hiệu = A - B. Báo hiệu quan sát, khoảng tin cậy 95% (percentile), và p một phía
@@ -119,4 +119,6 @@ if __name__ == "__main__":
         print(f"| {a[0]}:{a[1]} | {b[0]}:{b[1]} | {m} | {r['n_sent']} | {100*r['diff']:+.2f} | "
               f"[{100*r['ci95'][0]:+.2f}, {100*r['ci95'][1]:+.2f}] | {r['p_one_sided']:.4f} | {'có' if r['significant'] else 'không'} |",
               flush=True)
+    if len(out) < len(COMPARISONS):
+        raise SystemExit(f"chỉ có {len(out)}/{len(COMPARISONS)} so sánh (thiếu run): giữ nguyên docs/gd3_bootstrap.json")
     (ROOT / "docs" / "gd3_bootstrap.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

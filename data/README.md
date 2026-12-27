@@ -16,7 +16,7 @@ Thư mục `raw/vnslu/`, tải ngày 07/12/2026:
 | test.jsonl | 2.401 | `920b1a31acebe04668153a74ea43d19f02c01c45141f4971ffc2b8fd5292b36c` |
 | **Tổng** | **17.321** | khớp với paper |
 
-Chạy lại bước kiểm tra: `python -I -X utf8 DOAN/scripts/gd0a_check_vnslu.py DOAN/data/raw/vnslu`
+Chạy lại bước kiểm tra: `python -I -X utf8 scripts/gd0a_check_vnslu.py data/raw/vnslu` (chạy từ thư mục gốc của repo)
 
 ## Định dạng (1 dòng JSON / câu)
 ```json

@@ -1,0 +1,7 @@
+# Kiểm tra biên lưới, dev only, seed 42. Spec: docs/spec_ablation_cuoi.md §8
+# B1wd với LR cao hơn biên trên của lưới (1e-3 -> 2e-3); mọi thứ khác như b1_bilstm_wd.
+phase: ABL
+data: {name: vnslu}
+predict_test: false
+model: {type: bilstm, emb_dim: 200, hidden: 128, layers: 2, dropout: 0.3, char_cnn: false, word_dropout: 0.1}
+train: {lr: 0.002, batch_size: 32, epochs: 50, patience: 10, intent_loss_coef: 0.5, max_grad_norm: 5.0, select_metric: mean_intent_slot}

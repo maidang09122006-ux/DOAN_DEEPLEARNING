@@ -10,14 +10,15 @@ Loại nhiễu:
   telex  : gõ Telex khi bộ gõ tắt (chưa chuyển)            "đèn" -> "ddenf", "đền" -> "ddeenf", "phòng" -> "phongf"
   abbrev : viết tắt phổ biến (bảng ABBREV, 1 âm tiết -> 1 token) "không" -> "ko"
   mixed  : với mỗi âm tiết được chọn, chọn ngẫu nhiên 1 trong các loại áp dụng được
-Tham số (bảng viết tắt, tỉ lệ) hiện là [ĐX]; sẽ hiệu chỉnh bằng thống kê ViLexNorm nếu được tải.
+Bảng viết tắt và tỉ lệ do nhóm tự đặt, không hiệu chỉnh theo dữ liệu thật. Nhiễu theo mẫu người thật nằm ở tập riêng,
+sinh từ ViLexNorm (scripts/make_vilex_sets.py), chỉ dùng để đánh giá.
 """
 import random
 import unicodedata
 
 from slu.data import strip_diacritics_token
 
-# bảng viết tắt [ĐX]: chỉ giữ cặp 1 âm tiết -> 1 token để không làm lệch nhãn
+# bảng viết tắt nhóm tự lập: chỉ giữ cặp 1 âm tiết -> 1 token để không làm lệch nhãn
 ABBREV = {
     "không": "ko", "được": "dc", "với": "vs", "gì": "j", "vậy": "v", "rồi": "r", "mình": "mk",
     "người": "ng", "nhiều": "nhìu", "giờ": "h", "phút": "p", "trước": "trc", "tôi": "t", "bạn": "b",

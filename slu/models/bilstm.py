@@ -53,6 +53,12 @@ class BiLSTMJoint(nn.Module):
         self.intent_head = nn.Linear(2 * H, len(labels.intents))
         self.slot_head = nn.Linear(2 * H, len(labels.tags))
         self.crf = CRF(len(labels.tags))
+        if not m.get("use_crf", True):
+            # ablation A2 (docs/spec_ablation_cuoi.md): CRF có mọi điểm chuyển = 0 và không học
+            # => NLL = tổng cross-entropy từng token, Viterbi = argmax từng vị trí
+            for p in self.crf.parameters():
+                p.data.zero_()
+                p.requires_grad_(False)
 
     # ---- dữ liệu ----
     def featurize(self, rows):

@@ -1,0 +1,22 @@
+_max_steps: 0
+_seed: 42
+data:
+  name: phoatis
+eval_test: true
+model:
+  dropout: 0.1
+  max_len: 128
+  pretrained: FacebookAI/xlm-roberta-base
+  type: transformer
+phase: GD2-repro
+save_model: false
+train:
+  batch_size: 32
+  epochs: 50
+  eval_batch_size: 64
+  intent_loss_coef: 0.45
+  lr: 4.0e-05
+  max_grad_norm: 1.0
+  select_metric: mean_intent_slot
+  warmup_steps: 0
+  weight_decay: 0.0

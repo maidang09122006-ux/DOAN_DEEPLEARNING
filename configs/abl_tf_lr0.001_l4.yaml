@@ -1,0 +1,7 @@
+# Ablation cuối, dev only. Spec: docs/spec_ablation_cuoi.md
+# A3: Transformer nhỏ học từ đầu, một ô của lưới LR x số lớp.
+phase: ABL
+data: {name: vnslu}
+predict_test: false
+model: {type: small_transformer, emb_dim: 200, heads: 4, ffn: 512, layers: 4, dropout: 0.3, layer_dropout: 0.1, word_dropout: 0.1}
+train: {lr: 0.001, batch_size: 32, epochs: 50, patience: 10, intent_loss_coef: 0.5, max_grad_norm: 5.0, select_metric: mean_intent_slot}

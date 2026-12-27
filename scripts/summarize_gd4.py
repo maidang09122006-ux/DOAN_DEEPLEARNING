@@ -1,4 +1,4 @@
-"""GĐ4: gom mọi run (Kaggle + local) theo cấu hình, in mean ± std qua seed trên dev.
+"""GĐ4: gom mọi run (Kaggle + local) theo cấu hình, in mean ± std qua seed trên dev (std mẫu, chia n − 1, như mọi bảng khác).
 Chạy: python -I -X utf8 scripts/summarize_gd4.py
 """
 import glob, json, os, re, statistics as st, sys
@@ -17,7 +17,7 @@ GROUPS = {  # tên nhóm -> tiền tố tên run
 SETS = ["orig", "mixed_0.3", "nodiac_1.0", "telex_0.3", "vilex_1x", "vilex_3x"]
 
 def f(x, m="slot_f1"): return 100 * x[m]
-def ms(v): return "n/a" if not v else f"{st.mean(v):.1f}±{st.pstdev(v):.1f}" + ("" if len(v) == 3 else f"(n={len(v)})")
+def ms(v): return "n/a" if not v else f"{st.mean(v):.1f}±{st.stdev(v):.1f}" + ("" if len(v) == 3 else f"(n={len(v)})") if len(v) > 1 else f"{v[0]:.1f}(n=1)"
 
 def load(d, name):
     p = os.path.join(d, name)

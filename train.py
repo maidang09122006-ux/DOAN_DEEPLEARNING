@@ -58,6 +58,9 @@ def build_neural(cfg, labels, train):
     if t == "bilstm":
         from slu.models.bilstm import BiLSTMJoint
         return BiLSTMJoint(cfg, labels, train)
+    if t == "small_transformer":
+        from slu.models.small_transformer import SmallTransformerJoint
+        return SmallTransformerJoint(cfg, labels, train)
     if t == "transformer":
         from slu.models.transformer import TransformerJoint
         return TransformerJoint(cfg, labels)

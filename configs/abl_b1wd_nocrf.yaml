@@ -1,0 +1,7 @@
+# Ablation cuối, dev only. Spec: docs/spec_ablation_cuoi.md
+# A2: B1wd không CRF.
+phase: ABL
+data: {name: vnslu}
+predict_test: false
+model: {type: bilstm, emb_dim: 200, hidden: 128, layers: 2, dropout: 0.3, char_cnn: false, word_dropout: 0.1, use_crf: false}
+train: {lr: 0.001, batch_size: 32, epochs: 50, patience: 10, intent_loss_coef: 0.5, max_grad_norm: 5.0, select_metric: mean_intent_slot}
