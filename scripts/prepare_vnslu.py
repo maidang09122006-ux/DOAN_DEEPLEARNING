@@ -5,7 +5,7 @@ Input : data/raw/vnslu/{train,dev,test}.jsonl, configs/slot_map.yaml
 Output: data/processed/vnslu/{split}.jsonl  {id, tokens, tags, intent, flags}
         data/processed/vnslu/{intents,slots}.txt (nhãn lấy từ train)
         data/processed/vnslu/prep_report.json
-Quy tắc đã duyệt (docs/gd1_spec.md): E1 bỏ câu lỗi ở train/dev, giữ + gắn cờ ở test; E2–E5 qua slot_map.
+Quy tắc (data/README.md): E1 bỏ câu lỗi ở train/dev, giữ + gắn cờ ở test; E2–E5 qua slot_map.
 """
 import json
 import re

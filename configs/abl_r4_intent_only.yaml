@@ -1,4 +1,4 @@
-# Ablation học chung / tách riêng trên mô hình cuối, dev only. Spec: docs/spec_ablation_cuoi.md mục 9.
+# Ablation học chung / tách riêng trên mô hình cuối, dev only.
 # R4 chỉ học intent. Clip = 1,0 / 0,45 vì loss đơn nhiệm bằng thành phần intent của loss joint chia cho 0,45.
 phase: ABL
 data:

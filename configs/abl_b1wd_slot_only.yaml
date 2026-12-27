@@ -1,4 +1,4 @@
-# Ablation cuối, dev only. Spec: docs/spec_ablation_cuoi.md
+# Ablation cuối, dev only. Kết quả: docs/ablation_results.md
 # A1: chỉ học slot. Clip 10 vì loss đơn nhiệm gấp đôi thành phần tương ứng trong loss joint.
 phase: ABL
 data: {name: vnslu}

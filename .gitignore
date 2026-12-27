@@ -34,12 +34,5 @@ experiments/runs/*/*
 *.safetensors
 .pytest_cache/
 
-# Tài liệu kế hoạch, kiến thức nền và hướng dẫn nội bộ: chỉ giữ trên máy, không đưa lên repo
-00_KE_HOACH_v*.md
-01_KIEN_THUC_NEN.md
-docs/ke_hoach_nang_cap.md
-docs/phan_tich_yeu_cau_gv.md
-docs/ke_hoach_hoan_thanh.md
-docs/kaggle_setup.md
-docs/email_license_draft.md
-docs/lo_trinh_hieu_do_an.md
+# Log console của các run trên CPU (số liệu đã có trong train_log.csv)
+experiments/logs/

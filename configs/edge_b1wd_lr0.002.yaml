@@ -1,4 +1,4 @@
-# Kiểm tra biên lưới, dev only, seed 42. Spec: docs/spec_ablation_cuoi.md §8
+# Kiểm tra biên lưới, dev only, seed 42. Kết quả: docs/ablation_results.md
 # B1wd với LR cao hơn biên trên của lưới (1e-3 -> 2e-3); mọi thứ khác như b1_bilstm_wd.
 phase: ABL
 data: {name: vnslu}

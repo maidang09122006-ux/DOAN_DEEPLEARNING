@@ -1,4 +1,4 @@
-# Kiểm tra biên lưới, dev only, seed 42. Spec: docs/spec_ablation_cuoi.md §8
+# Kiểm tra biên lưới, dev only, seed 42. Kết quả: docs/ablation_results.md
 # Transformer nhỏ với LR thấp hơn biên dưới của lưới (3e-4 -> 1e-4); mọi thứ khác như abl_tf_lr0.0003_l2.
 phase: ABL
 data: {name: vnslu}

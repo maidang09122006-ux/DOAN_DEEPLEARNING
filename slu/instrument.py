@@ -1,4 +1,4 @@
-"""P0-B: đo đạc trong lúc huấn luyện. Spec: docs/spec_p0b_instrumentation.md §5, §7.
+"""P0-B: đo đạc trong lúc huấn luyện. Kết quả kiểm tra: docs/p0b_results.md.
 
 Mọi hàm ở đây CHỈ ĐỌC: chạy dưới torch.no_grad(), không đổi tham số hay gradient, không gọi
 random / np.random / torch.rand (tests/test_p0b.py U5). Nhờ vậy bật log không đổi kết quả huấn luyện.

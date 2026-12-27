@@ -9,7 +9,7 @@ Với mỗi token đầu vào, tập ứng viên gồm:
 Chọn chuỗi ứng viên tốt nhất bằng mô hình ngôn ngữ bigram âm tiết (nội suy với unigram, học trên câu train),
 giải mã Viterbi. Độ dài câu giữ nguyên nên nhãn giữ nguyên.
 
-CẢNH BÁO (ghi trong báo cáo): giải mã Telex và tra ngược viết tắt đảo đúng bộ sinh nhiễu của chính mình,
+CẢNH BÁO: giải mã Telex và tra ngược viết tắt đảo đúng bộ sinh nhiễu của nhóm,
 nên kết quả là CẬN TRÊN cho đối thủ này. Chỉ phần khôi phục dấu là phép so công bằng.
 
 Chạy:  python -I -X utf8 scripts/normalize_baseline.py [--split dev|test]

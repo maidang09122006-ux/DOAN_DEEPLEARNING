@@ -1,4 +1,4 @@
-# Ablation học chung / tách riêng trên mô hình cuối, dev only. Spec: docs/spec_ablation_cuoi.md mục 9.
+# Ablation học chung / tách riêng trên mô hình cuối, dev only.
 # R4 chỉ học slot. Clip = 1,0 / 0,55 vì loss đơn nhiệm bằng thành phần slot của loss joint chia cho 0,55.
 phase: ABL
 data:

@@ -1,4 +1,4 @@
-# Kiểm tra biên lưới của cách thay giá trị slot (A), seed 42, dev only. Spec: docs/spec_ablation_cuoi.md mục 9 (phần tùy chọn).
+# Kiểm tra biên lưới của cách thay giá trị slot (A), seed 42, dev only. Chưa chạy.
 # Giống g4_b2_sub_p0.5.yaml, chỉ đổi p = 0,8 và không dự đoán test.
 phase: ABL
 data:

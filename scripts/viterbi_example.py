@@ -1,6 +1,6 @@
-"""P0-A3: ví dụ CRF / Viterbi trên câu dev thật cho chương 2, dùng trọng số thật của B1wd seed 42.
+"""Ví dụ CRF / Viterbi trên câu dev thật, dùng trọng số thật của B1wd seed 42.
 
-Spec: docs/spec_p0a_training_dynamics.md §8 (A3). Không train, không cần GPU, KHÔNG đọc file test.
+Không train, không cần GPU, KHÔNG đọc file test.
 
 Chạy:  python -I -X utf8 scripts/viterbi_example.py [--example-id ...] [--out docs/fig/arch] [--fmt png,svg]
 Ra:    docs/viterbi_example.md (bảng số cho mục 2.2), docs/fig/arch/K4_viterbi_vi_du.{png,svg}
@@ -246,7 +246,7 @@ def main():
     sub, n, names = x["sub"], x["n"], [labels.tags[j] for j in x["sub"]]
     L = ["# Ví dụ CRF / Viterbi trên câu dev thật (P0-A3)", "",
          "Sinh bởi `scripts/viterbi_example.py` từ trọng số B1wd seed 42 (eval mode). Không đọc file test.", "",
-         "## 1. Bỏ CRF lúc giải mã thì sao? (toàn bộ dev, cùng một mô hình) [KC]", "",
+         "## 1. Bỏ CRF lúc giải mã thì sao? (toàn bộ dev, cùng một mô hình)", "",
          "Cùng emission E của B1wd; chỉ khác cách giải mã. Đây là **ablation lúc giải mã**, không phải huấn luyện lại "
          "mô hình không có CRF (emission đã được học chung với CRF).", "",
          "| Giải mã | Slot F1 dev | Nhãn I- sai luật IOB2 |", "|---|---|---|",

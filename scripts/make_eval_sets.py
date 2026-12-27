@@ -7,7 +7,7 @@ Chạy:  python -I -X utf8 scripts/make_eval_sets.py [--split dev|test]
 Output: data/processed/vnslu/eval_sets/dev/<tên>.jsonl + sets_report.json
   orig, nodiac_1.0, {nodiac,telex,abbrev,mixed}_{0.1,0.3,0.5}   (trục B)
   swap_seen, swap_unseen, mask                                  (trục A, RQ2)
-Kho giá trị unseen cho swap lấy từ dev (spec GĐ3 Q2, đã duyệt); không đụng văn bản test.
+Kho giá trị unseen cho swap lấy từ dev; không đụng văn bản test.
 """
 import json
 import sys

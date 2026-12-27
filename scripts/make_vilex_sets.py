@@ -1,6 +1,6 @@
 """GĐ4 (bổ sung): tập nhiễu theo MẪU NGƯỜI THẬT, rút từ ViLexNorm (Nguyen et al., EACL 2024; CC BY-NC-SA 4.0).
 
-Vì sao: nhiễu GĐ3 (nodiac/telex/abbrev) do chính mình đặt quy tắc, nên restore-then-parse đảo ngược được gần hết.
+Vì sao: nhiễu GĐ3 (nodiac/telex/abbrev) do nhóm tự đặt quy tắc, nên restore-then-parse đảo ngược được gần hết.
 ViLexNorm là các cặp (bình luận gốc, bản chuẩn hóa) do người thật viết và người gán nhãn chuẩn hóa. Ta rút ánh xạ
 từ chuẩn -> dạng nhiễu kèm TẦN SUẤT THẬT, rồi áp lên câu VN-SLU. Không ai trong pipeline (bộ sinh nhiễu huấn luyện,
 bảng ABBREV, normalizer) được thiết kế theo ánh xạ này.

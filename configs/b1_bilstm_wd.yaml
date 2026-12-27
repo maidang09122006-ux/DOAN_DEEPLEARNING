@@ -1,4 +1,4 @@
-# GĐ3: sửa lỗi <unk> chưa được huấn luyện (rà soát 09/12): word dropout 0.1 [ĐX, không grid], patience 10 cho đồng nhất với B2/B3
+# GĐ3: sửa lỗi <unk> chưa được huấn luyện (rà soát 09/12): word dropout 0.1 (không grid), patience 10 cho đồng nhất với B2/B3
 phase: GD3
 # chọn từ lưới GĐ2 (08/12): lr 1e-3, hidden 128 có mean(intent,slot) dev cao nhất = 90.12
 data: {name: vnslu}

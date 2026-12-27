@@ -1,0 +1,87 @@
+{
+ "train_sec": 3188.3,
+ "dev": {
+  "n": 1415,
+  "intent_acc": 0.9674911660777386,
+  "slot_p": 0.0015700230270043961,
+  "slot_r": 0.005605381165919282,
+  "slot_f1": 0.0024529844644317253,
+  "utt_acc": 0.0,
+  "mean_intent_slot": 0.48497207527108516,
+  "slot_f1_by_nslots": {
+   "1": 0.002728512960436562,
+   "2": 0.0028006301417819006,
+   "3+": 0.0016736401673640166
+  },
+  "n_by_nslots": {
+   "1": 493,
+   "2": 655,
+   "3+": 267
+  },
+  "slot_f1_by_domain": {
+   "assistant": 0.0007591093117408906,
+   "smarthome": 0.005547850208044383
+  },
+  "intent_acc_by_domain": {
+   "assistant": 0.9681908548707754,
+   "smarthome": 0.9657701711491442
+  },
+  "recall_by_group": {
+   "seen": 0.006963788300835654,
+   "partial": 0.0,
+   "new": 0.0
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.0035190615835777126,
+  "n_utt_all_seen": 971,
+  "f1_utt_has_unseen": 0.0,
+  "n_utt_has_unseen": 444,
+  "gap_seen_minus_unseen": 0.0035190615835777126
+ },
+ "dev_nodiac": {
+  "n": 1415,
+  "intent_acc": 0.903886925795053,
+  "slot_p": 0.0020037849270844927,
+  "slot_r": 0.006726457399103139,
+  "slot_f1": 0.0030877433742173424,
+  "utt_acc": 0.0,
+  "mean_intent_slot": 0.4534873345846352,
+  "slot_f1_by_nslots": {
+   "1": 0.0023364485981308414,
+   "2": 0.0032142857142857142,
+   "3+": 0.003437410484101977
+  },
+  "n_by_nslots": {
+   "1": 493,
+   "2": 655,
+   "3+": 267
+  },
+  "slot_f1_by_domain": {
+   "assistant": 0.0005304336294921098,
+   "smarthome": 0.007770762506070909
+  },
+  "intent_acc_by_domain": {
+   "assistant": 0.9095427435387674,
+   "smarthome": 0.8899755501222494
+  },
+  "recall_by_group": {
+   "seen": 0.008356545961002786,
+   "partial": 0.0,
+   "new": 0.0
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.004503377533149862,
+  "n_utt_all_seen": 971,
+  "f1_utt_has_unseen": 0.0,
+  "n_utt_has_unseen": 444,
+  "gap_seen_minus_unseen": 0.004503377533149862
+ }
+}

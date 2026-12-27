@@ -1,4 +1,4 @@
-# GĐ4 cấu hình cuối A+B (gd4_spec §4): sub p0.5 (chọn theo recall swap_unseen chuẩn hóa độ dài) + noise q0.5 (chọn trên select_mixed_0.3)
+# GĐ4 cấu hình cuối A+B: sub p0.5 (chọn theo recall swap_unseen chuẩn hóa độ dài) + noise q0.5 (chọn trên select_mixed_0.3)
 phase: GD4
 data:
   name: vnslu

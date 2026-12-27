@@ -5,7 +5,7 @@ Output: experiments/runs/<run_id>/{config.yaml, labels.json, metrics.json, env.j
                                    pred_dev.jsonl, pred_dev_nodiac.jsonl, [pred_test.jsonl], model.pt}
 Quy tắc test: metric trên test CHỈ được tính khi config có `eval_test: true`
 (dùng cho reproduction check PhoATIS). VN-SLU: chỉ lưu dự đoán test, chấm ở GĐ3.
-P0-B (docs/spec_p0b_instrumentation.md): `predict_test: false` hoặc --no_test -> không dự đoán test (mặc định cho
+P0-B (docs/p0b_results.md): `predict_test: false` hoặc --no_test -> không dự đoán test (mặc định cho
 config GĐ5); log chi tiết (train_steps.csv, cột mới của train_log.csv, env.json); tùy chọn head_lr, crf_lr,
 lr_schedule_epochs, warmup_ratio, llrd, wd_exclude_bias_norm (slu/optim.py). Tắt hết tùy chọn mới thì huấn luyện
 bit-giống bản cũ.

@@ -1,4 +1,4 @@
-# Kiểm tra độ nhạy, dev only. Spec: docs/spec_ablation_cuoi.md mục 8.
+# Kiểm tra độ nhạy, dev only. Kết quả: docs/ablation_results.md
 # B1wd: warmup 10% rồi giảm tuyến tính về 0 sau 40 epoch, không early stopping.
 phase: ABL
 data: {name: vnslu}

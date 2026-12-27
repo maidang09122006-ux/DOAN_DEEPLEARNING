@@ -1,4 +1,4 @@
-# GĐ4 grid (docs/gd4_spec.md), seed 42. Giống b2_xlmr.yaml, chỉ thêm khối augment.
+# GĐ4 grid, seed 42. Giống b2_xlmr.yaml, chỉ thêm khối augment.
 phase: GD4
 data:
   name: vnslu

@@ -41,20 +41,23 @@ Mô hình cuối (XLM-R + CRF, augmentation A + B, learning rate riêng cho CRF)
 
 ### Phần hơn đến từ đâu
 
-Ba ablation huấn luyện lại từ đầu, trên **dev**, 3 seed, Slot F1. Khoảng tin cậy từ paired bootstrap theo câu.
+Mỗi hệ được huấn luyện riêng, đo trên **dev**, 3 seed, Slot F1. Khoảng tin cậy từ paired bootstrap theo câu.
 
 | So sánh | Hiệu Slot F1 | KTC 95% | Kết luận |
 |---|---|---|---|
 | Học chung − hai mô hình tách riêng (BiLSTM) | −0,24 | [−0,75; +0,25] | Chưa phân biệt được |
+| Học chung − hai mô hình tách riêng (XLM-R, mô hình cuối) | −0,21 | [−0,68; +0,28] | Chưa phân biệt được |
 | Có CRF − không CRF (BiLSTM) | **+1,49** | [+0,98; +2,01] | CRF tốt hơn |
 | BiLSTM − Transformer nhỏ tự cài | +0,45 | [−0,29; +1,16] | Chưa phân biệt được |
 | XLM-R − Transformer nhỏ tự cài | **+2,48** | [+1,71; +3,25] | XLM-R tốt hơn |
 
+Chưa thấy học chung làm tăng độ chính xác. Lợi ích của nó là chỉ cần một mô hình thay vì hai.
+
 Riêng kiến trúc Transformer không giải thích được phần hơn của XLM-R. Phép so này không tách được pretraining khỏi kích thước mô hình.
 
-Kiểm tra thêm (không đăng ký trước): khi Transformer nhỏ được huấn luyện với lịch learning rate khác (đỉnh 1e-3, warmup rồi giảm dần), Slot F1 của nó tăng 0,93 điểm và khoảng cách với XLM-R còn 1,55 điểm [+0,79; +2,32]. Không kết luận nào trong bảng bị đảo.
+Kiểm tra thêm, làm sau khi đã có bảng trên: khi Transformer nhỏ được huấn luyện với lịch learning rate khác (đỉnh 1e-3, warmup rồi giảm dần), Slot F1 của nó tăng 0,93 điểm và khoảng cách với XLM-R còn 1,55 điểm [+0,79; +2,32]. Không kết luận nào trong bảng bị đảo.
 
- Thiết kế và cách đọc: [`docs/spec_ablation_cuoi.md`](docs/spec_ablation_cuoi.md).
+Cách làm và kết quả đầy đủ: [`docs/ablation_results.md`](docs/ablation_results.md).
 
 ## Mô hình
 
@@ -85,7 +88,7 @@ Mô hình B2/B3 cần tải trọng số pretrained `FacebookAI/xlm-roberta-base
 
 ## Dữ liệu (không có trong repo)
 
-Repo **không chứa dữ liệu**. Bạn cần tự tải và đặt dữ liệu theo cấu trúc sau:
+Repo **không chứa dữ liệu**. Cần tự tải và đặt dữ liệu theo cấu trúc sau:
 
 ```
 data/
@@ -128,7 +131,8 @@ python -I -X utf8 scripts/bootstrap_gd4.py
 # 6. Ba ablation cuối trên CPU: huấn luyện 15 lượt rồi phân tích
 bash scripts/run_cpu_ablation.sh
 python -I -X utf8 scripts/ablation_analysis.py
-python -I -X utf8 scripts/ablation_analysis.py --edge   # kiểm tra learning rate, cần thêm các run edge_* (mục 8 của docs/spec_ablation_cuoi.md)
+python -I -X utf8 scripts/ablation_analysis.py --edge   # kiểm tra learning rate, cần thêm các run edge_* (mục 3 của docs/ablation_results.md)
+python -I -X utf8 scripts/ablation_analysis.py --r4     # học chung và tách riêng trên XLM-R, cần các run p04_r4, abl_r4_* (GPU)
 
 # 7. Phân tích lỗi trên dev
 python -I -X utf8 scripts/error_analysis_dev.py
@@ -140,7 +144,7 @@ python -m pytest tests
 ```
 
 - Mỗi run ghi vào `experiments/runs/<run_id>/` các file `config.yaml`, `metrics.json`, `train_log.csv` và các file dự đoán. Kết quả của mọi run hoàn tất đều có trong `experiments/log.csv`.
-- Bước 5, 6 và 7 cần thư mục run có file dự đoán, và các file này không có trong repo. Đừng chạy bước 5 trên máy chưa có run: script sẽ ghi bảng rỗng đè lên kết quả trong `docs/`.
+- Bước 5 đến 7 cần thư mục run có file dự đoán hoặc checkpoint, và các file này không có trong repo. Đừng chạy bước 5 trên máy chưa có run: script sẽ ghi bảng rỗng đè lên kết quả trong `docs/`.
 - Huấn luyện trên Kaggle GPU dùng hai script:
   - `kaggle/build_bundle.sh` đóng gói code và dữ liệu thành dataset **private**;
   - `kaggle/push_kernel.sh` đẩy notebook chạy danh sách job.
@@ -148,7 +152,7 @@ python -m pytest tests
 ## Kỷ luật đánh giá
 
 - Mọi siêu tham số được chọn trên **dev**. Tập `select_mixed_0.3` chỉ dùng để chọn, không đưa vào báo cáo.
-- **Test chỉ chấm một lần** cho mỗi cấu hình cuối. Cấu hình mới phải được đăng ký trước trong [`docs/gd5_preregistration.md`](docs/gd5_preregistration.md) rồi mới được chấm test.
+- **Test chỉ chấm một lần** cho mỗi cấu hình cuối. Với cấu hình thêm sau (R4), luật chọn và cách đọc kết quả được ghi lại trước khi chấm test.
 - Mỗi cấu hình chạy 3 seed (42, 43, 44) và báo cáo mean ± std. So sánh giữa các cấu hình dùng paired bootstrap theo câu.
 
 ## Cấu trúc thư mục
@@ -161,7 +165,7 @@ python -m pytest tests
 ├── tests/                    # unit test (CRF, metric, nhiễu, augmentation, optimizer)
 ├── kaggle/                   # đóng gói dữ liệu private, kernel chạy GPU
 ├── experiments/              # log.csv + số liệu từng run, run Kaggle ở kaggle/*/unz/runs/ (không gồm model và file dự đoán)
-├── docs/                     # spec từng giai đoạn, kết quả, bảng, hình (docs/fig/)
+├── docs/                     # kết quả từng giai đoạn, bảng, hình (docs/fig/)
 └── data/README.md            # mô tả dữ liệu (bản thân dữ liệu không có trong repo)
 ```
 
@@ -169,14 +173,17 @@ python -m pytest tests
 
 | File | Nội dung |
 |---|---|
-| `docs/bao_cao_tong_hop.md` | Tổng hợp toàn đồ án theo giai đoạn, đọc file này trước |
-| `docs/gd{1..4}_spec.md`, `docs/gd{2..4}_results.md` | Đặc tả và kết quả từng giai đoạn |
-| `docs/spec_ablation_cuoi.md`, `docs/ablation_cuoi.json` | Ba ablation cuối: joint, CRF, kiến trúc |
+| `data/README.md`, `docs/eda.md`, `docs/pilot.md` | Dữ liệu: chất lượng, quy tắc tiền xử lý, thống kê, thử nghiệm ban đầu |
+| `docs/arch_figures.md`, `docs/viterbi_example.md` | Kiến trúc các mô hình; ví dụ tính CRF và Viterbi trên một câu thật |
+| `docs/gd2_results.md` | Mô hình gốc và kiểm tra tái lập trên PhoATIS |
+| `docs/training_dynamics.md`, `docs/p0b_results.md` | Phân tích quá trình huấn luyện: hội tụ, gradient, CRF, các sự cố |
+| `docs/gd3_results.md` | Chẩn đoán: giá trị slot chưa gặp và văn bản nhiễu |
+| `docs/gd4_results.md` | Hai kỹ thuật augmentation, ablation và kết quả test |
+| `docs/p04_results.md`, `docs/p04_tables.md` | Thí nghiệm lịch learning rate và LR riêng cho CRF (mô hình cuối R4) |
+| `docs/ablation_results.md`, `docs/ablation_cuoi.json` | Các ablation cuối: học chung, CRF, kiến trúc |
 | `docs/phan_tich_loi_dev.md` | Phân tích lỗi trên dev, gồm cả mô hình cuối |
-| `docs/training_dynamics.md`, `docs/p0b_results.md` | Phân tích quá trình huấn luyện |
-| `docs/spec_p04_lr_schedule.md`, `docs/p04_results.md`, `docs/p04_tables.md` | Thí nghiệm lịch learning rate và LR riêng cho CRF |
-| `docs/gd5_preregistration.md` | Đăng ký trước luật chọn cấu hình |
-| `docs/chuong*.md` | Bản nháp viết **trước** ba ablation cuối, chỉ là tư liệu cho báo cáo. Khi lệch nhau thì theo các file kết quả ở trên |
+
+Trong các tài liệu này, "GĐ1" đến "GĐ5" là năm giai đoạn thực hiện; "P0-A", "P0-B", "P0-4", "P0-7" là các việc của GĐ5 (phân tích huấn luyện, đo đạc khi huấn luyện, lịch learning rate, chấm test mô hình cuối).
 
 ## Tài liệu tham khảo dữ liệu và mô hình
 

@@ -1,6 +1,6 @@
-"""P0-B: chia nhóm tham số, dựng optimizer + lịch LR. Spec: docs/spec_p0b_instrumentation.md §3–4.
+"""P0-B: chia nhóm tham số, dựng optimizer + lịch LR. Kết quả kiểm tra: docs/p0b_results.md.
 
-Bốn nhóm logic, mỗi tham số thuộc ĐÚNG một nhóm (tên lạ -> báo lỗi, để B4 phải khai báo nhóm của mình):
+Bốn nhóm logic, mỗi tham số thuộc ĐÚNG một nhóm (tên lạ -> báo lỗi, để mô hình mới phải khai báo nhóm của nó):
   embedding  emb.*            | enc.embeddings.*              | pos.*, emb_ln.* (Transformer nhỏ, ablation A3)
   encoder    lstm.*, char.*   | enc.encoder.*, enc.pooler.*   | layers.*          (Transformer nhỏ)
   head       att_W/att_v, intent_head, slot_head
@@ -88,7 +88,7 @@ def build_optimizer(cfg, model, n_batches):
     Khác: lịch tính theo lr_schedule_epochs (mặc định = epochs); warmup_ratio (nếu có) thay warmup_steps,
     số bước warmup = ceil(ratio × tổng bước của lịch), giống HF Trainer.
     Còn lại (B1, Transformer nhỏ): Adam LR hằng, không scheduler, như cũ. lr_schedule: linear thì thêm đúng lịch
-    tuyến tính ở trên cho Adam (kiểm tra độ nhạy, docs/spec_ablation_cuoi.md mục 8).
+    tuyến tính ở trên cho Adam (kiểm tra độ nhạy, docs/ablation_results.md mục 3).
     Trả về (optimizer, scheduler hoặc None, info dict để ghi env.json)."""
     tr = cfg["train"]
     transformer = cfg["model"]["type"] == "transformer"

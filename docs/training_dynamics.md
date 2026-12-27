@@ -1,6 +1,6 @@
 # Động học huấn luyện (P0-A) — sinh tự động
 
-Sinh bởi `scripts/training_dynamics.py` ngày 12/12/2026 21:21. Spec: `docs/spec_p0a_training_dynamics.md`. Chỉ đọc log, config, checkpoint, dự đoán **dev**; không đọc file test. Số thô: `docs/training_dynamics.json`. Hình: `docs/fig/train/`.
+Sinh bởi `scripts/training_dynamics.py` ngày 12/12/2026 21:21. Chỉ đọc log, config, checkpoint, dự đoán **dev**; không đọc file test. Số thô: `docs/training_dynamics.json`. Hình: `docs/fig/train/`.
 
 Run bị loại (dữ liệu khác): repro_phoatis_xlmr_s42_1208-102801, repro_phoatis_xlmr_s43_1208-110544, repro_phoatis_xlmr_s44_1208-114257. Run 1 seed (grid) chỉ ghi trong JSON: b1_lr0.0005_h128, b1_lr0.0005_h256, b1_lr0.001_h128, b1_lr0.001_h256, g4_b2_mask_p0.1, g4_b2_mask_p0.3, g4_b2_noise_q0.3, g4_b2_noise_q0.5_notelex, g4_b2_noise_q0.7, g4_b2_sub_p0.2.
 
@@ -89,7 +89,7 @@ Dựng lại mô hình lúc khởi tạo (`set_seed` rồi dựng như `train.py
 | B1c | **không (y nguyên lúc khởi tạo)** | 0,000 | 1,713 | 100,00% | tự kiểm đạt |
 | B1c-wd | có | 9,299 | 2,421 | 100,00% | tự kiểm đạt |
 
-## Kiểm tra hồi quy (so với `docs/phan_tich_yeu_cau_gv.md` §3)
+## Kiểm tra hồi quy (so với số đã tính trước đó)
 
 | Kiểm tra | Được | Mong đợi | Kết quả |
 |---|---|---|---|

@@ -1,9 +1,9 @@
-"""P0-4 C6 (docs/spec_p04_lr_schedule.md §8): kiểm tra config TRƯỚC khi đẩy kernel. Chỉ CPU, không tải gì.
+"""P0-4: kiểm tra config TRƯỚC khi đẩy kernel. Chỉ CPU, không tải gì.
 
 Với mỗi config: dựng optimizer thật (slu.optim.build_optimizer) trên RoBERTa tí hon 12 lớp, cùng tên tham số với
 XLM-R base (enc.embeddings.*, enc.encoder.layer.0..11.*, enc.pooler.*), cùng thuộc tính head/CRF với TransformerJoint.
 Đối chiếu LR, weight decay của TỪNG tham số với công thức viết độc lập ở đây, số bước warmup và tổng bước của lịch,
-rồi in bảng để so với spec §3. Sai -> AssertionError.
+rồi in bảng để so với thiết kế. Sai -> AssertionError.
 
 Chạy: python -I -X utf8 scripts/p04_precheck.py configs/p04_r1.yaml configs/p04_r2.yaml ...
 """

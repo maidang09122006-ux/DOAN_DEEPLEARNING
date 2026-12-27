@@ -1,6 +1,6 @@
-"""P0-A2: hình kiến trúc K1–K3 cho chương 2, vẽ bằng code, dùng số thật từ checkpoint / dự đoán dev.
+"""Hình kiến trúc K1–K3, vẽ bằng code, dùng số thật từ checkpoint / dự đoán dev.
 
-Spec: docs/spec_p0a_training_dynamics.md §8 (A2). Không train, không cần GPU, KHÔNG đọc file test.
+Không train, không cần GPU, KHÔNG đọc file test.
 
 Chạy:  python -I -X utf8 scripts/arch_figures.py [--out docs/fig/arch] [--fmt png,svg] [--example-id ...]
 Ra:    docs/fig/arch/K1..K3.{png,svg}, docs/arch_figures.md
@@ -594,7 +594,7 @@ def main():
     L = ["# Hình kiến trúc K1–K3 (P0-A2)", "",
          "Sinh bởi `scripts/arch_figures.py`. Không đọc file test. Hình ở `docs/fig/arch/`.", "",
          f"Câu ví dụ (dev, id `{ex['id']}`): “{' '.join(ex['tokens'])}”, intent “{ex['intent']}”.", "",
-         "## Số liệu dùng trên hình [KC]", "",
+         "## Số liệu dùng trên hình", "",
          "| Mục | Giá trị | Nguồn |", "|---|---|---|",
          f"| B1wd: vocab âm tiết, emb, hidden/hướng, số lớp | {vn_int(V)}, {E}, {H}, {f1['layers']} | checkpoint + config seed {a.seed} |",
          f"| Số intent / số nhãn IOB2 | {I} / {T} | `Labels(train)` = `labels.json` |",

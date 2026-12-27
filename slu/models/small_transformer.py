@@ -1,4 +1,4 @@
-"""Transformer encoder nhỏ, tự cài, học từ đầu (ablation A3, docs/spec_ablation_cuoi.md).
+"""Transformer encoder nhỏ, tự cài, học từ đầu (ablation A3, docs/ablation_results.md).
 
 Chỉ thay khối BiLSTM của B1 bằng encoder kiểu XLM-R thu nhỏ; phần còn lại giữ nguyên:
   âm tiết -> Embedding(d) + Embedding vị trí -> LayerNorm -> Dropout -> N lớp encoder (post-LN) -> Dropout

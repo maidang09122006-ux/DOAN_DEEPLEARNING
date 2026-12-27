@@ -1,4 +1,4 @@
-"""GĐ3 §2: chấm TEST một lần (test unlock cho các cấu hình baseline, đã duyệt Q1) từ pred_test.jsonl đã lưu.
+"""GĐ3: chấm TEST một lần (cho các cấu hình baseline) từ pred_test.jsonl đã lưu.
 
 Chạy:  python -I -X utf8 scripts/diag_groups.py
 Đọc mọi run baseline VN-SLU (experiments/runs/* và experiments/kaggle/*/unz/runs/*), không chạy lại mô hình.

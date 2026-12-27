@@ -1,4 +1,4 @@
-"""Unit test P0-B (docs/spec_p0b_instrumentation.md §8). Chỉ CPU, không tải gì từ mạng.
+"""Unit test P0-B (docs/p0b_results.md §1). Chỉ CPU, không tải gì từ mạng.
 
 Chạy:  python -I -X utf8 tests/test_p0b.py        (hoặc: python -I -X utf8 -m pytest tests/test_p0b.py -q)
 """

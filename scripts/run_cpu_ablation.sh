@@ -1,5 +1,5 @@
 #!/bin/bash
-# Ba ablation cuối (docs/spec_ablation_cuoi.md): 13 lượt, rồi 2 seed còn lại cho Transformer nhỏ thắng lưới.
+# Ba ablation cuối: 13 lượt, rồi 2 seed còn lại cho Transformer nhỏ thắng lưới.
 # Chạy trên CPU, 5 lượt song song, mỗi lượt 2 luồng (như các run B1 trước). Không dự đoán test.
 cd "$(dirname "$0")/.."
 mkdir -p experiments/logs

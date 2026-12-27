@@ -1,11 +1,11 @@
 """P0-A: hình + bảng về quá trình huấn luyện, chỉ từ log / checkpoint / dự đoán dev có sẵn.
 
-Spec: docs/spec_p0a_training_dynamics.md. Không train lại, không cần GPU, KHÔNG đọc file test.
+Không train lại, không cần GPU, KHÔNG đọc file test.
 
 Chạy:  python -I -X utf8 scripts/training_dynamics.py [--out docs/fig/train] [--fmt png,svg]
                                                        [--skip-weights] [--probe-seed 42] [--no-unk-probe]
 Ra:    docs/fig/train/H1..H4.{png,svg}, docs/training_dynamics.md, docs/training_dynamics.json
-Mã thoát 1 nếu một kiểm tra hồi quy (§7 của spec) không khớp.
+Mã thoát 1 nếu một kiểm tra hồi quy không khớp.
 """
 import argparse
 import csv
@@ -543,7 +543,7 @@ def main():
         fig_h4(plt, {"B1wd (Adam 1e-3)": mats["b1_bilstm_wd"], "B2 XLM-R (AdamW 4e-5, chung mọi tham số)": mats["b2_xlmr"]},
                tags, top, out, fmts)
 
-    # ---- kiểm tra hồi quy (§7 spec; số từ docs/phan_tich_yeu_cau_gv.md §3)
+    # ---- kiểm tra hồi quy (so với số đã tính trước đó)
     checks = []
     def chk(name, got, want, tol=0.0):
         ok = (abs(got - want) <= tol) if isinstance(want, (int, float)) else got == want
@@ -578,8 +578,8 @@ def main():
     (ROOT / "docs/training_dynamics.json").write_text(
         json.dumps(J, ensure_ascii=False, indent=1, sort_keys=True, default=str), encoding="utf-8")
     md = [f"# Động học huấn luyện (P0-A) — sinh tự động\n\n"
-          f"Sinh bởi `scripts/training_dynamics.py` ngày {time.strftime('%d/%m/%Y %H:%M')}. Spec: "
-          f"`docs/spec_p0a_training_dynamics.md`. Chỉ đọc log, config, checkpoint, dự đoán **dev**; không đọc file test. "
+          f"Sinh bởi `scripts/training_dynamics.py` ngày {time.strftime('%d/%m/%Y %H:%M')}. "
+          f"Chỉ đọc log, config, checkpoint, dự đoán **dev**; không đọc file test. "
           f"Số thô: `docs/training_dynamics.json`. Hình: `{args.out}/`.\n\n"
           f"Run bị loại (dữ liệu khác): {', '.join(excluded) or 'không'}. "
           f"Run 1 seed (grid) chỉ ghi trong JSON: {', '.join(sorted(J['single_seed']))}.\n"]
@@ -640,7 +640,7 @@ def main():
                          vn(100 * p["frac_vocab_rows_changed"], 2) + "%", "tự kiểm đạt"])
         md.append(md_table(["Họ", "Vector `<unk>` có đổi?", "‖Δ `<unk>`‖₂", "Trung vị ‖Δ‖₂ các từ khác",
                             "% hàng từ vựng đổi", "Ghi chú"], rows))
-    md.append("\n## Kiểm tra hồi quy (so với `docs/phan_tich_yeu_cau_gv.md` §3)\n\n")
+    md.append("\n## Kiểm tra hồi quy (so với số đã tính trước đó)\n\n")
     md.append(md_table(["Kiểm tra", "Được", "Mong đợi", "Kết quả"],
                        [[c[0], c[1], c[2], "ĐẠT" if c[3] else "**LỆCH**"] for c in checks]))
     if warns:

@@ -1,4 +1,4 @@
-# P0-B smoke K1 (docs/spec_p0b_instrumentation.md §8): như b2_xlmr.yaml, chỉ chạy 2 epoch nhưng lịch LR
+# P0-B smoke K1 (docs/p0b_results.md §4): như b2_xlmr.yaml, chỉ chạy 2 epoch nhưng lịch LR
 # vẫn tính theo 50 epoch -> 2 epoch đầu đi đúng lịch LR của run GĐ2. Chỉ dev; không lưu model.
 phase: P0B
 data: {name: vnslu}

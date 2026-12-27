@@ -1,4 +1,4 @@
-# Ablation cuối, dev only. Spec: docs/spec_ablation_cuoi.md
+# Ablation cuối, dev only. Kết quả: docs/ablation_results.md
 # A2: B1wd không CRF.
 phase: ABL
 data: {name: vnslu}

@@ -1,7 +1,7 @@
 """Recall trên span bị thay ở swap_seen / swap_unseen, CHUẨN HÓA THEO ĐỘ DÀI (cách làm ở rà soát GĐ3, gd3_results §rà soát 10/12).
 
 Recall theo nhóm độ dài giá trị (1, 2, 3, >=4 âm tiết), lấy trung bình có trọng số theo phân bố độ dài của swap_seen.
-Dùng cho chỉ số chọn A-sub / A-mask ở GĐ4 (gd4_spec §3.3) và ngưỡng thành công A (§6).
+Dùng cho chỉ số chọn A-sub / A-mask ở GĐ4 và ngưỡng thành công A.
 
 Chạy:  python -I -X utf8 scripts/swap_lennorm.py <run_dir> [<run_dir> ...]
 """

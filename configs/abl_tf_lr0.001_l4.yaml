@@ -1,4 +1,4 @@
-# Ablation cuối, dev only. Spec: docs/spec_ablation_cuoi.md
+# Ablation cuối, dev only. Kết quả: docs/ablation_results.md
 # A3: Transformer nhỏ học từ đầu, một ô của lưới LR x số lớp.
 phase: ABL
 data: {name: vnslu}

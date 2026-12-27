@@ -1,4 +1,4 @@
-# Gộp / sửa tên slot của VN-SLU (GĐ1, duyệt ngày 08/12/2026: E2–E5)
+# Gộp / sửa tên slot của VN-SLU (E2–E5, xem data/README.md)
 # Áp dụng cho cả train/dev/test. Chỉ đổi TÊN nhãn, không đổi nội dung câu.
 # Slot không có trong bảng thì giữ nguyên tên.
 time at: time_at                           # E2: chỉ khác dấu cách / gạch dưới

@@ -1,4 +1,4 @@
-"""Unit test cho ba ablation cuối (docs/spec_ablation_cuoi.md §6). Chỉ CPU, dữ liệu giả, không cần checkpoint.
+"""Unit test cho ba ablation cuối. Chỉ CPU, dữ liệu giả, không cần checkpoint.
 
 Chạy:  python -m pytest tests/test_ablation.py -q
 """

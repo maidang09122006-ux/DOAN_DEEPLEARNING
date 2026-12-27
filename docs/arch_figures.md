@@ -4,7 +4,7 @@ Sinh bởi `scripts/arch_figures.py`. Không đọc file test. Hình ở `docs/f
 
 Câu ví dụ (dev, id `6484941519e040a5ba5e4b5e`): “kiểm tra đèn tròn trong nhà giữ đồ”, intent “kiểm tra tình trạng thiết bị”.
 
-## Số liệu dùng trên hình [KC]
+## Số liệu dùng trên hình
 
 | Mục | Giá trị | Nguồn |
 |---|---|---|

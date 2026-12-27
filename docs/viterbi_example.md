@@ -2,7 +2,7 @@
 
 Sinh bởi `scripts/viterbi_example.py` từ trọng số B1wd seed 42 (eval mode). Không đọc file test.
 
-## 1. Bỏ CRF lúc giải mã thì sao? (toàn bộ dev, cùng một mô hình) [KC]
+## 1. Bỏ CRF lúc giải mã thì sao? (toàn bộ dev, cùng một mô hình)
 
 Cùng emission E của B1wd; chỉ khác cách giải mã. Đây là **ablation lúc giải mã**, không phải huấn luyện lại mô hình không có CRF (emission đã được học chung với CRF).
 

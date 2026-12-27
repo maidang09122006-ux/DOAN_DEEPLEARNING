@@ -1,7 +1,6 @@
 # P0-B: kết quả cài đặt và kiểm tra (12/12/2026)
 
-Spec: `docs/spec_p0b_instrumentation.md`, đã duyệt cả 4 điểm ở §9.
-Phần cài đặt và các điểm khác spec: xem §11 của spec.
+P0-B thêm phần đo đạc trong lúc huấn luyện (`slu/instrument.py`: loss từng nhiệm vụ, grad-norm, tỉ lệ cập nhật, trạng thái CRF) và phần chia nhóm tham số, lịch learning rate (`slu/optim.py`). Tài liệu này ghi kết quả kiểm tra rằng phần thêm vào không làm đổi kết quả huấn luyện.
 
 ## 1. Unit test
 
@@ -20,7 +19,7 @@ Phần cài đặt và các điểm khác spec: xem §11 của spec.
 
 ## 2. Hồi quy trên CPU
 
-Code cũ được chép ra scratchpad trước khi sửa. Hai bản code chạy song song trên cùng máy, `--threads 3`, seed 42.
+Code cũ được chép riêng trước khi sửa. Hai bản code chạy song song trên cùng máy, `--threads 3`, seed 42.
 
 | # | Kiểm tra | Kết quả |
 |---|---|---|
@@ -29,11 +28,11 @@ Code cũ được chép ra scratchpad trước khi sửa. Hai bản code chạy 
 | R3 | R1 so với log lịch sử B1wd seed 42 (`b1_bilstm_wd_s42_1209-163014`) | Chỉ để tham khảo, **lệch rất nhỏ**. Loss epoch 1: 2355,218701 so với 2355,218612 (lệch tương đối 4·10⁻⁸). Select epoch 2: 0,7705 so với 0,7716. Run lịch sử không ghi số thread, và trên CPU kết quả phụ thuộc số thread. Vì thế từ nay `env.json` ghi `cpu_threads` |
 | R4 | `scripts/training_dynamics.py` (bản đầy đủ, có trọng số) sau khi chuyển hàm CRF | **22/22 đạt**. JSON chỉ khác bản `--skip-weights` trước ở mục `crf` theo từng run, là mục chỉ có khi đọc trọng số |
 
-Code mới, khi chạy với `--no_test`, không tạo `pred_test.jsonl` và `metrics.json` không có khóa `test`. Các file `pred_test.jsonl` do code cũ sinh trong scratchpad đã bị xóa mà không đọc.
+Code mới, khi chạy với `--no_test`, không tạo `pred_test.jsonl` và `metrics.json` không có khóa `test`. Các file `pred_test.jsonl` do code cũ sinh lúc kiểm tra đã bị xóa mà không đọc.
 
 **Kiểm tra chéo cột `loss`:** $421 \times (0{,}5 \times 2{,}3752 + 0{,}5 \times 8{,}8135) = 2355{,}22$, đúng bằng cột `loss` của epoch 1. Như vậy cột cũ chính là tổng theo batch của $c \cdot \text{CE} + (1-c) \cdot \text{NLL}$.
 
-## 3. Log mới của B1wd (2 epoch đầu, CPU) [KC]
+## 3. Log mới của B1wd (2 epoch đầu, CPU)
 
 | Epoch | CE train | NLL train | CE dev | NLL dev | gnorm TB / max | % bước bị clip | CRF B→I | CRF sai luật | max\|T\| |
 |---|---|---|---|---|---|---|---|---|---|
@@ -50,12 +49,12 @@ Code mới, khi chạy với `--no_test`, không tạo `pred_test.jsonl` và `me
 | crf | 0,19 | 1,4·10⁻³ |
 
 **Nhận xét sơ bộ:**
-- Chỉ 2 epoch, 1 seed. Đây là [ĐX], chưa đủ để kết luận.
-- NLL của CRF lớn gấp khoảng 4 lần CE. Với c = 0,5, phần slot vì thế chiếm khoảng 80% loss. Điều này khớp với ghi chú ở §2.1 chương 2 (NLL tăng theo độ dài câu). Giờ đã đo được trực tiếp, kể cả theo từng epoch.
+- Chỉ 2 epoch, 1 seed. Chưa đủ để kết luận.
+- NLL của CRF lớn gấp khoảng 4 lần CE. Với c = 0,5, phần slot vì thế chiếm khoảng 80% loss. Điều này khớp với việc NLL tăng theo độ dài câu. Giờ đã đo được trực tiếp, kể cả theo từng epoch.
 - Tỉ lệ cập nhật của embedding nhỏ hơn encoder khoảng 13 lần, nhưng **không phải vì bước cập nhật nhỏ hơn**. Tách tỉ lệ ra thành tử và mẫu, với ‖θ‖ lấy từ checkpoint cuối epoch 2:
   - Bước cập nhật trên mỗi phần tử gần như bằng nhau ở mọi nhóm, RMS khoảng 2,3–2,5·10⁻⁴ (CRF 3,7·10⁻⁴). Adam chuẩn hóa mỗi phần tử về cỡ LR.
   - Khác biệt nằm ở mẫu số: embedding khởi tạo N(0, 1) nên RMS mỗi phần tử khoảng 1,0, còn encoder chỉ khoảng 0,07.
-  - Vì vậy, khi đọc ‖Δθ‖/‖θ‖ trong báo cáo, cần nói rõ thang khởi tạo của từng nhóm. (Ban đầu mình giải thích là "mỗi batch chỉ chạm ít hàng embedding". Phép tách trên cho thấy giải thích đó sai.)
+  - Vì vậy, khi đọc ‖Δθ‖/‖θ‖, cần nói rõ thang khởi tạo của từng nhóm.
 - CRF của B1 học ngay từ epoch đầu: B→I tăng và chuyển sai luật giảm dần. Đây là mốc để so với B2 ở K1.
 
 ## 4. Smoke test trên Kaggle
@@ -63,14 +62,14 @@ Code mới, khi chạy với `--no_test`, không tạo `pred_test.jsonl` và `me
 Dataset private `ds201-slu-bundle` có version mới, sẵn sàng lúc 21:08 ngày 12/12. Kernel private `ds201-p0b-smoke` gồm 2 job K1, K2, chỉ chạy dev, không lưu model.
 
 **Chi phí và môi trường:**
-- Kernel chạy 535 giây, tức **khoảng 9 GPU-phút**. Spec dự trù 20.
+- Kernel chạy 535 giây, tức **khoảng 9 GPU-phút**.
 - Output: `experiments/kaggle/ds201-p0b-smoke/` (runs.zip 115 KB cùng log). Không có file test nào.
 - `env.json`: Tesla T4 (máy có 2 GPU, chỉ dùng 1), Python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, cuDNN 92700.
 - Đỉnh bộ nhớ GPU 6,38 GB trên 15,6 GB, đã gồm bản sao tham số để đo tỉ lệ cập nhật.
 
 **K1** (B2 seed 42, trần 2 epoch, lịch LR theo 50 epoch):
 - **Tái lập GĐ2 giống hệt bit.** Run so sánh: `b2_xlmr_s42_1208-133809`. Loss, dev intent, slot F1, utt và select của cả 2 epoch trùng **đến chữ số cuối**, ví dụ loss epoch 1 = 1925,7283606529236 ở cả hai run.
-- Spec chỉ đòi gần đúng (vì GPU không tất định và phiên bản thư viện có thể đã khác), nhưng kết quả thực tế giống hệt.
+- Dự kiến ban đầu chỉ là gần đúng (vì GPU không tất định và phiên bản thư viện có thể đã khác), nhưng kết quả thực tế giống hệt.
 - Như vậy, trên GPU, đường AdamW chia 4 nhóm cộng lịch LR cộng phần log không làm đổi gì.
 - LR ghi lại khớp lý thuyết: $4 \cdot 10^{-5} \cdot (21050 - 420)/21050 = 3{,}920 \cdot 10^{-5}$ ở bước 421.
 - Mỗi epoch mất 101,7 và 103,1 giây, so với 100,5 và 101,7 giây ở GĐ2. Phần log tốn thêm khoảng 1–1,5%.
@@ -85,16 +84,16 @@ Dataset private `ds201-slu-bundle` có version mới, sẵn sàng lúc 21:08 ng�
 | ‖Δθ‖/‖θ‖ của CRF (bước 50 → 842) | 3,9·10⁻⁴ → 2,6·10⁻⁴ | 7,9·10⁻³ → 7,7·10⁻⁴ | 5,8·10⁻³ → 1,4·10⁻³ |
 | select dev ep 1 / ep 2 | 69,45 / 88,32 | 88,25 / 90,56 | 56,82 / 77,05 |
 
-**Phát hiện mới [KC, 1 seed, 2 epoch]:**
+**Phát hiện mới (1 seed, 2 epoch):**
 1. **Sự cố CRF giờ đo được trực tiếp, theo từng epoch.**
    - Với LR chung 4e-5, ma trận chuyển gần như đứng yên: max|T| chỉ tăng từ mức khởi tạo khoảng 0,1 lên 0,126 sau 842 bước.
    - Tỉ lệ cập nhật của CRF nhỏ hơn khi dùng LR riêng khoảng 20 lần ở bước 50.
    - Trước đây sự cố chỉ suy ra gián tiếp từ trọng số cuối (bảng T2).
 2. **B2 bị clip ở 100% số bước** trong cả 2 epoch, ở cả K1 lẫn K2.
    - Grad-norm trước clipping trung bình 26,7 (epoch 1) và 17,9 (epoch 2), trong khi `max_grad_norm` = 1,0. B1 (ngưỡng 5) chỉ bị clip 6% số bước ở epoch 1 và 0% ở epoch 2.
-   - Hệ quả: mọi bước của B2 thực chất dùng gradient đã chuẩn hóa về norm 1. Đây là chi tiết cần đưa vào chương 3 (§3.2 clipping).
-   - Có nên đổi ngưỡng hay không là câu hỏi cho P0-4 [ĐX], chưa kết luận ở đây.
-3. **Grad-norm theo lớp** (K1, bước 50): các lớp 0–3 có norm khoảng 6,7–7,7, các lớp 7–8 khoảng 4,3–4,8, rồi các lớp 10–11 lại lên khoảng 7,3. Không giảm đơn điệu theo độ sâu. Đủ để vẽ hình "gradient qua các lớp" cho chương 3 và E1 của B4.
+   - Hệ quả: mọi bước của B2 thực chất dùng gradient đã chuẩn hóa về norm 1.
+   - Có nên đổi ngưỡng hay không là câu hỏi cho P0-4, chưa kết luận ở đây.
+3. **Grad-norm theo lớp** (K1, bước 50): các lớp 0–3 có norm khoảng 6,7–7,7, các lớp 7–8 khoảng 4,3–4,8, rồi các lớp 10–11 lại lên khoảng 7,3. Không giảm đơn điệu theo độ sâu.
 4. **K2 hội tụ sớm hơn hẳn K1:** select epoch 1 là 88,25 so với 69,45.
    - Đây là smoke test 1 seed, 2 epoch, **không phải thí nghiệm**. Không dùng số này để chọn cấu hình.
    - K2 có một đỉnh grad-norm rất lớn: 6.684 ở epoch 2, so với tối đa 357 ở K1.

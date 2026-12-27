@@ -1,5 +1,5 @@
 # P0-B smoke K2: như p0b_smoke_b2.yaml + LR riêng 1e-3 cho head và CRF. Chỉ kiểm tra CƠ CHẾ (CRF có học không),
-# không phải thí nghiệm, không dùng để chọn cấu hình (P0-4 có spec và luật chọn riêng).
+# không phải thí nghiệm, không dùng để chọn cấu hình (P0-4 có luật chọn riêng).
 phase: P0B
 data: {name: vnslu}
 model: {type: transformer, pretrained: FacebookAI/xlm-roberta-base, dropout: 0.1, max_len: 128}

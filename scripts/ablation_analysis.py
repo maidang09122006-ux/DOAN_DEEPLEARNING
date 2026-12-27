@@ -1,9 +1,9 @@
-"""Phân tích các ablation cuối trên dev (docs/spec_ablation_cuoi.md §3, §8, §9). Không đọc file test nào.
+"""Phân tích các ablation cuối trên dev (kết quả: docs/ablation_results.md). Không đọc file test nào.
 
-Chạy:  python -I -X utf8 scripts/ablation_analysis.py              -> kết quả §7
+Chạy:  python -I -X utf8 scripts/ablation_analysis.py              -> mục 2
        python -I -X utf8 scripts/ablation_analysis.py --pick_grid  -> in tên cấu hình Transformer nhỏ thắng lưới (seed 42)
-       python -I -X utf8 scripts/ablation_analysis.py --edge       -> §8, kiểm tra learning rate (khóa "edge")
-       python -I -X utf8 scripts/ablation_analysis.py --r4         -> §9, học chung và tách riêng trên mô hình cuối (khóa "r4_joint")
+       python -I -X utf8 scripts/ablation_analysis.py --edge       -> mục 3, kiểm tra learning rate (khóa "edge")
+       python -I -X utf8 scripts/ablation_analysis.py --r4         -> mục 4, học chung và tách riêng trên mô hình cuối (khóa "r4_joint")
 Cả ba phần ghi vào docs/ablation_cuoi.json, mỗi phần chỉ thay các khóa của mình.
 """
 import argparse
@@ -24,7 +24,7 @@ from slu.metrics import strict_spans  # noqa: E402
 B, SEED, ALPHA = 10_000, 2024, 0.05
 SEEDS = (42, 43, 44)
 GRID = ["abl_tf_lr0.001_l2", "abl_tf_lr0.0003_l2", "abl_tf_lr0.001_l4", "abl_tf_lr0.0003_l4"]
-EDGE = {"b1_bilstm_wd": ["edge_b1wd_lr0.002", "edge_b1wd_sched"],          # mốc ở §7 -> các lượt thử ở §8
+EDGE = {"b1_bilstm_wd": ["edge_b1wd_lr0.002", "edge_b1wd_sched"],          # mốc ở mục 2 -> các lượt thử ở mục 3
         "abl_tf_lr0.0003_l2": ["edge_tf_lr0.0001_l2", "edge_tf_sched_lr0.001", "edge_tf_sched_lr0.0003"]}
 SAME_SCHED = ("edge_b1wd_sched", "edge_tf_sched_lr0.001")                  # hai mô hình cùng lịch LR, cùng LR đỉnh
 OUT = ROOT / "docs/ablation_cuoi.json"
@@ -122,7 +122,7 @@ def save(**kw):
 
 
 def edge_check():
-    """Luật §8.1: mỗi mô hình lấy cấu hình có điểm chọn cao nhất ở seed 42 (hòa thì giữ mốc), rồi tính lại với đủ 3 seed."""
+    """Mỗi mô hình lấy cấu hình có điểm chọn cao nhất ở seed 42 (hòa thì giữ mốc), rồi tính lại với đủ 3 seed."""
     res = {"select_s42": {}, "best": {}, "systems": {}, "rows": []}
     for base, tries in EDGE.items():
         sc = {c: 100 * dev_metrics(run_dir(c, 42))["mean_intent_slot"] for c in (base, *tries)}
@@ -136,7 +136,7 @@ def edge_check():
         res["systems"][c] = summary(c, A[c], runs)
     for label, x, y in [("BiLSTM tốt nhất − Transformer nhỏ tốt nhất", b, t), ("XLM-R − Transformer nhỏ tốt nhất", "b2_xlmr", t),
                         ("XLM-R − BiLSTM tốt nhất", "b2_xlmr", b), ("cùng lịch LR: BiLSTM − Transformer nhỏ", *SAME_SCHED),
-                        ("Transformer nhỏ: tốt nhất − mốc §7", t, "abl_tf_lr0.0003_l2"), ("BiLSTM: tốt nhất − mốc §7", b, "b1_bilstm_wd")]:
+                        ("Transformer nhỏ: tốt nhất − mốc", t, "abl_tf_lr0.0003_l2"), ("BiLSTM: tốt nhất − mốc", b, "b1_bilstm_wd")]:
         if x != y:
             res["rows"].append({"label": label, "metric": "slot_f1", "x": x, "y": y, **compare(A[x], A[y], "slot_f1")})
     show(res["rows"])

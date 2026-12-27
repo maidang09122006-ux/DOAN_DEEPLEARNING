@@ -1,0 +1,87 @@
+{
+ "train_sec": 5598.5,
+ "dev": {
+  "n": 1415,
+  "intent_acc": 0.07915194346289753,
+  "slot_p": 0.8906823184152605,
+  "slot_r": 0.9073243647234679,
+  "slot_f1": 0.8989263235838579,
+  "utt_acc": 0.0685512367491166,
+  "mean_intent_slot": 0.48903913352337774,
+  "slot_f1_by_nslots": {
+   "1": 0.8518877057115197,
+   "2": 0.914958238420653,
+   "3+": 0.9025936599423631
+  },
+  "n_by_nslots": {
+   "1": 493,
+   "2": 655,
+   "3+": 267
+  },
+  "slot_f1_by_domain": {
+   "assistant": 0.8655737704918033,
+   "smarthome": 0.9909533750869868
+  },
+  "intent_acc_by_domain": {
+   "assistant": 0.11133200795228629,
+   "smarthome": 0.0
+  },
+  "recall_by_group": {
+   "seen": 0.9419684308263695,
+   "partial": 0.7760180995475113,
+   "new": 0.7
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.93930799773114,
+  "n_utt_all_seen": 971,
+  "f1_utt_has_unseen": 0.8230277185501066,
+  "n_utt_has_unseen": 444,
+  "gap_seen_minus_unseen": 0.11628027918103345
+ },
+ "dev_nodiac": {
+  "n": 1415,
+  "intent_acc": 0.053003533568904596,
+  "slot_p": 0.8597953770367563,
+  "slot_r": 0.8479073243647235,
+  "slot_f1": 0.8538099717779869,
+  "utt_acc": 0.04381625441696113,
+  "mean_intent_slot": 0.45340675267344577,
+  "slot_f1_by_nslots": {
+   "1": 0.8124392614188533,
+   "2": 0.8765432098765431,
+   "3+": 0.8441558441558441
+  },
+  "n_by_nslots": {
+   "1": 493,
+   "2": 655,
+   "3+": 267
+  },
+  "slot_f1_by_domain": {
+   "assistant": 0.8045384218669417,
+   "smarthome": 0.9867780097425191
+  },
+  "intent_acc_by_domain": {
+   "assistant": 0.07455268389662027,
+   "smarthome": 0.0
+  },
+  "recall_by_group": {
+   "seen": 0.8964716805942433,
+   "partial": 0.6764705882352942,
+   "new": 0.4875
+  },
+  "n_by_group": {
+   "seen": 2154,
+   "partial": 442,
+   "new": 80
+  },
+  "f1_utt_all_seen": 0.9093516924842225,
+  "n_utt_all_seen": 971,
+  "f1_utt_has_unseen": 0.7479496992892292,
+  "n_utt_has_unseen": 444,
+  "gap_seen_minus_unseen": 0.16140199319499338
+ }
+}
