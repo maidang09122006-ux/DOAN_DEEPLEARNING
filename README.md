@@ -7,7 +7,7 @@ Bài toán **Spoken Language Understanding (SLU)** trên văn bản tiếng Vi�
 - **Intent detection**: phân loại ý định của cả câu (28 intent).
 - **Slot filling**: gán nhãn BIO cho từng âm tiết (54 loại slot).
 
-Ví dụ: *"bật đèn phòng khách lúc 7 giờ tối"*. Intent là `bật thiết bị`. Slot: `đèn` là `device`, `phòng khách` là `living_space`, `7 giờ tối` là `time_at`.
+Ví dụ: *"bật quạt trần phòng khách lúc 7 giờ"*. Intent là `bật thiết bị`. Slot: `quạt trần` là `device`, `phòng khách` là `living_space`, `7 giờ` là `time_at`.
 
 Đồ án tập trung vào **các mô hình học sâu và quá trình huấn luyện chúng**:
 
@@ -58,6 +58,22 @@ Riêng kiến trúc Transformer không giải thích được phần hơn của 
 Kiểm tra thêm, làm sau khi đã có bảng trên: khi Transformer nhỏ được huấn luyện với lịch learning rate khác (đỉnh 1e-3, warmup rồi giảm dần), Slot F1 của nó tăng 0,93 điểm và khoảng cách với XLM-R còn 1,55 điểm [+0,79; +2,32]. Không kết luận nào trong bảng bị đảo.
 
 Cách làm và kết quả đầy đủ: [`docs/ablation_results.md`](docs/ablation_results.md).
+
+### Tính khả thi cho nhà thông minh (IoT)
+
+Hàm `to_command` trong `slu/command.py` đổi intent và slot thành lệnh cho thiết bị, rồi đóng thành bản tin MQTT. Ví dụ *"tắt quạt trần phòng ngủ sau 30 phút"* thành `home/phong_ngu/quat_tran/set {"action": "off", "after_min": 30}`. Câu thiếu thiết bị hoặc có độ tin cậy dưới ngưỡng thì hệ thống hỏi lại.
+
+Bảng dưới đo trên 409 câu nhà thông minh của **dev**, trung bình 3 seed, một luồng CPU laptop (i7-13700H). Lệnh chỉ được tính đúng khi trùng hoàn toàn với lệnh dựng từ nhãn.
+
+| Hệ | File (MB) | RAM (MB) | Thời gian mỗi câu (ms) | Lệnh đúng, câu sạch (%) | Lệnh đúng, nhiễu trộn 30% (%) |
+|---|---|---|---|---|---|
+| BiLSTM | 4,9 | 251 | 5,2 | 93,6 | 72,8 |
+| BiLSTM + sửa câu trước | 4,9 | 268 | 5,5 | 93,6 | 93,5 |
+| XLM-R | 1.133 | 1.896 | 103 | 95,4 | 52,4 |
+| Mô hình cuối (R4) | 1.133 | 1.896 | 103 | 95,6 | 94,4 |
+| XLM-R + A + B, cắt từ điển và 8 bit | 188 | 771 | 71 | 95,4 | 94,5 |
+
+Chưa đo trên thiết bị IoT thật. Số liệu đầy đủ: [`docs/iot_results.json`](docs/iot_results.json).
 
 ## Mô hình
 
@@ -139,12 +155,15 @@ python -I -X utf8 scripts/error_analysis_dev.py
 python -I -X utf8 scripts/train_dev_gap.py        # điểm khớp train so với dev, theo miền
 python -I -X utf8 scripts/seed_vote_dev.py        # gộp 3 seed bằng bỏ phiếu
 
+# 8. Tính khả thi cho IoT: nén mô hình, đo chi phí, tỉ lệ lệnh đúng (các bước ghi ở đầu file)
+python -X utf8 scripts/iot_feasibility.py report
+
 # Unit test (một test cần checkpoint, tự bỏ qua nếu máy không có)
 python -m pytest tests
 ```
 
 - Mỗi run ghi vào `experiments/runs/<run_id>/` các file `config.yaml`, `metrics.json`, `train_log.csv` và các file dự đoán. Kết quả của mọi run hoàn tất đều có trong `experiments/log.csv`.
-- Bước 5 đến 7 cần thư mục run có file dự đoán hoặc checkpoint, và các file này không có trong repo. Đừng chạy bước 5 trên máy chưa có run: script sẽ ghi bảng rỗng đè lên kết quả trong `docs/`.
+- Bước 5 đến 8 cần thư mục run có file dự đoán hoặc checkpoint, và các file này không có trong repo. Đừng chạy bước 5 trên máy chưa có run: script sẽ ghi bảng rỗng đè lên kết quả trong `docs/`.
 - Huấn luyện trên Kaggle GPU dùng hai script:
   - `kaggle/build_bundle.sh` đóng gói code và dữ liệu thành dataset **private**;
   - `kaggle/push_kernel.sh` đẩy notebook chạy danh sách job.
@@ -159,10 +178,10 @@ python -m pytest tests
 
 ```
 ├── train.py                  # huấn luyện + đánh giá một cấu hình, một seed
-├── slu/                      # thư viện chính: dữ liệu, metric, CRF, mô hình, nhiễu, augmentation, optimizer
+├── slu/                      # thư viện chính: dữ liệu, metric, CRF, mô hình, nhiễu, augmentation, optimizer, lệnh cho thiết bị
 ├── configs/                  # cấu hình YAML cho mọi thí nghiệm (b*, g4_*, p04_*, abl_*, edge_*, ...)
 ├── scripts/                  # tiền xử lý, sinh tập đánh giá, chấm suite, bootstrap, vẽ hình, phân tích
-├── tests/                    # unit test (CRF, metric, nhiễu, augmentation, optimizer)
+├── tests/                    # unit test (CRF, metric, nhiễu, augmentation, optimizer, lệnh cho thiết bị)
 ├── kaggle/                   # đóng gói dữ liệu private, kernel chạy GPU
 ├── experiments/              # log.csv + số liệu từng run, run Kaggle ở kaggle/*/unz/runs/ (không gồm model và file dự đoán)
 ├── docs/                     # kết quả từng giai đoạn, bảng, hình (docs/fig/)
@@ -181,6 +200,7 @@ python -m pytest tests
 | `docs/gd4_results.md` | Hai kỹ thuật augmentation, ablation và kết quả test |
 | `docs/p04_results.md`, `docs/p04_tables.md` | Thí nghiệm lịch learning rate và LR riêng cho CRF (mô hình cuối R4) |
 | `docs/ablation_results.md`, `docs/ablation_cuoi.json` | Các ablation cuối: học chung, CRF, kiến trúc |
+| `docs/iot_results.json` | Tính khả thi cho IoT: dung lượng, RAM, thời gian, tỉ lệ lệnh đúng, ngưỡng hỏi lại |
 | `docs/phan_tich_loi_dev.md` | Phân tích lỗi trên dev, gồm cả mô hình cuối |
 
 Trong các tài liệu này, "GĐ1" đến "GĐ5" là năm giai đoạn thực hiện; "P0-A", "P0-B", "P0-4", "P0-7" là các việc của GĐ5 (phân tích huấn luyện, đo đạc khi huấn luyện, lịch learning rate, chấm test mô hình cuối).

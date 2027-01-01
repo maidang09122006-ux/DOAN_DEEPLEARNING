@@ -1,0 +1,1163 @@
+{
+ "n_smarthome": 409,
+ "n_dev": 1415,
+ "commands": {
+  "XLM-R | orig": {
+   "seeds": 3,
+   "command_acc": [
+    95.4360228198859,
+    0.37347805174863746
+   ],
+   "slot_f1_dev": 88.77191613090139,
+   "intent_dev": 96.2073027090695,
+   "sent_wrong": 18,
+   "ask": 17.666666666666668,
+   "missed": 0,
+   "false_trigger": 0.6666666666666666
+  },
+  "XLM-R | mixed_0.3": {
+   "seeds": 3,
+   "command_acc": [
+    52.40423797881011,
+    2.2717782990654185
+   ],
+   "slot_f1_dev": 62.37401928404962,
+   "intent_dev": 84.47585394581861,
+   "sent_wrong": 149.66666666666666,
+   "ask": 39.666666666666664,
+   "missed": 19.666666666666668,
+   "false_trigger": 5
+  },
+  "XLM-R | vilex_3x": {
+   "seeds": 3,
+   "command_acc": [
+    86.47106764466177,
+    1.4326320970861468
+   ],
+   "slot_f1_dev": 83.24090097838132,
+   "intent_dev": 95.85394581861013,
+   "sent_wrong": 53.666666666666664,
+   "ask": 17.666666666666668,
+   "missed": 0,
+   "false_trigger": 0.3333333333333333
+  },
+  "XLM-R + A + B | orig": {
+   "seeds": 3,
+   "command_acc": [
+    96.00651996740017,
+    0.5089647920455107
+   ],
+   "slot_f1_dev": 89.47157148509876,
+   "intent_dev": 96.53710247349824,
+   "sent_wrong": 15.666666666666666,
+   "ask": 17.666666666666668,
+   "missed": 0,
+   "false_trigger": 0.6666666666666666
+  },
+  "XLM-R + A + B | mixed_0.3": {
+   "seeds": 3,
+   "command_acc": [
+    94.94702526487367,
+    0.7859536072528877
+   ],
+   "slot_f1_dev": 88.38776972969808,
+   "intent_dev": 95.8303886925795,
+   "sent_wrong": 20.666666666666668,
+   "ask": 17,
+   "missed": 0,
+   "false_trigger": 1.3333333333333333
+  },
+  "XLM-R + A + B | vilex_3x": {
+   "seeds": 3,
+   "command_acc": [
+    88.91605541972291,
+    0.6153084299324153
+   ],
+   "slot_f1_dev": 87.41165616770677,
+   "intent_dev": 96.41931684334511,
+   "sent_wrong": 43.666666666666664,
+   "ask": 18,
+   "missed": 0.3333333333333333,
+   "false_trigger": 0.6666666666666666
+  },
+  "Mô hình cuối | orig": {
+   "seeds": 3,
+   "command_acc": [
+    95.59902200488999,
+    0.4234843050290682
+   ],
+   "slot_f1_dev": 89.68255336500269,
+   "intent_dev": 96.34864546525324,
+   "sent_wrong": 17,
+   "ask": 18,
+   "missed": 0,
+   "false_trigger": 0
+  },
+  "Mô hình cuối | mixed_0.3": {
+   "seeds": 3,
+   "command_acc": [
+    94.3765281173594,
+    0.42348430502906
+   ],
+   "slot_f1_dev": 87.90168583861896,
+   "intent_dev": 95.61837455830388,
+   "sent_wrong": 22.333333333333332,
+   "ask": 17.666666666666668,
+   "missed": 0,
+   "false_trigger": 1
+  },
+  "Mô hình cuối | vilex_3x": {
+   "seeds": 3,
+   "command_acc": [
+    88.18255908720455,
+    0.7859536072528958
+   ],
+   "slot_f1_dev": 87.24277598293982,
+   "intent_dev": 96.16018845700825,
+   "sent_wrong": 47,
+   "ask": 18.333333333333332,
+   "missed": 0,
+   "false_trigger": 0
+  },
+  "BiLSTM + sửa câu trước | orig": {
+   "seeds": 3,
+   "command_acc": [
+    93.64303178484109,
+    0.0
+   ],
+   "slot_f1_dev": 86.49004745167186,
+   "intent_dev": 95.57126030624265,
+   "sent_wrong": 26,
+   "ask": 17,
+   "missed": 0,
+   "false_trigger": 0
+  },
+  "BiLSTM + sửa câu trước | mixed_0.3": {
+   "seeds": 3,
+   "command_acc": [
+    93.480032599837,
+    0.14116143500969489
+   ],
+   "slot_f1_dev": 86.21116891609334,
+   "intent_dev": 95.54770318021201,
+   "sent_wrong": 26.666666666666668,
+   "ask": 17,
+   "missed": 0,
+   "false_trigger": 1
+  },
+  "BiLSTM + sửa câu trước | vilex_3x": {
+   "seeds": 3,
+   "command_acc": [
+    87.04156479217603,
+    0.4234843050290682
+   ],
+   "slot_f1_dev": 84.31967911447893,
+   "intent_dev": 95.00588928150765,
+   "sent_wrong": 53,
+   "ask": 17,
+   "missed": 0,
+   "false_trigger": 0
+  },
+  "BiLSTM | orig": {
+   "seeds": 3,
+   "command_acc": [
+    93.64303178484109,
+    0.0
+   ],
+   "slot_f1_dev": 86.72390049004022,
+   "intent_dev": 95.57126030624265,
+   "sent_wrong": 26,
+   "ask": 17,
+   "missed": 0,
+   "false_trigger": 0
+  },
+  "BiLSTM | mixed_0.3": {
+   "seeds": 3,
+   "command_acc": [
+    72.77913610431948,
+    0.5646457400387467
+   ],
+   "slot_f1_dev": 76.91197801074033,
+   "intent_dev": 88.66902237926973,
+   "sent_wrong": 100.66666666666667,
+   "ask": 25.333333333333332,
+   "missed": 1.6666666666666667,
+   "false_trigger": 3.6666666666666665
+  },
+  "BiLSTM | vilex_3x": {
+   "seeds": 3,
+   "command_acc": [
+    86.30806845965769,
+    0.6468829611404866
+   ],
+   "slot_f1_dev": 82.37101287525692,
+   "intent_dev": 94.9587750294464,
+   "sent_wrong": 54.333333333333336,
+   "ask": 17.333333333333332,
+   "missed": 0.6666666666666666,
+   "false_trigger": 0
+  },
+  "BiLSTM int8 | orig": {
+   "seeds": 3,
+   "command_acc": [
+    93.64303178484109,
+    0.24449877750611648
+   ],
+   "slot_f1_dev": 86.71845042236545,
+   "intent_dev": 95.52414605418139,
+   "sent_wrong": 26,
+   "ask": 17,
+   "missed": 0,
+   "false_trigger": 0
+  },
+  "BiLSTM int8 | mixed_0.3": {
+   "seeds": 3,
+   "command_acc": [
+    72.69763651181745,
+    0.7469561034972889
+   ],
+   "slot_f1_dev": 76.8257409037038,
+   "intent_dev": 88.59835100117786,
+   "sent_wrong": 100.66666666666667,
+   "ask": 25,
+   "missed": 2,
+   "false_trigger": 3.6666666666666665
+  },
+  "BiLSTM int8 | vilex_3x": {
+   "seeds": 3,
+   "command_acc": [
+    86.38956805215973,
+    0.7058071750484415
+   ],
+   "slot_f1_dev": 82.33796273032087,
+   "intent_dev": 95.00588928150765,
+   "sent_wrong": 54,
+   "ask": 17.333333333333332,
+   "missed": 0.6666666666666666,
+   "false_trigger": 0
+  },
+  "XLM-R + A + B, cắt từ điển | orig": {
+   "seeds": 3,
+   "command_acc": [
+    96.00651996740017,
+    0.5089647920455107
+   ],
+   "slot_f1_dev": 89.44973643215268,
+   "intent_dev": 96.53710247349824,
+   "sent_wrong": 15.666666666666666,
+   "ask": 17.666666666666668,
+   "missed": 0,
+   "false_trigger": 0.6666666666666666
+  },
+  "XLM-R + A + B, cắt từ điển | mixed_0.3": {
+   "seeds": 3,
+   "command_acc": [
+    94.94702526487367,
+    0.7859536072528877
+   ],
+   "slot_f1_dev": 88.37262064917321,
+   "intent_dev": 95.8303886925795,
+   "sent_wrong": 20.666666666666668,
+   "ask": 17,
+   "missed": 0,
+   "false_trigger": 1.3333333333333333
+  },
+  "XLM-R + A + B, cắt từ điển | vilex_3x": {
+   "seeds": 3,
+   "command_acc": [
+    88.91605541972291,
+    0.6153084299324153
+   ],
+   "slot_f1_dev": 87.43059317579849,
+   "intent_dev": 96.39575971731449,
+   "sent_wrong": 43.333333333333336,
+   "ask": 18.333333333333332,
+   "missed": 0.3333333333333333,
+   "false_trigger": 0.6666666666666666
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | orig": {
+   "seeds": 3,
+   "command_acc": [
+    95.4360228198859,
+    0.37347805174863746
+   ],
+   "slot_f1_dev": 89.34124968584936,
+   "intent_dev": 96.34864546525324,
+   "sent_wrong": 18,
+   "ask": 17.666666666666668,
+   "missed": 0,
+   "false_trigger": 0.3333333333333333
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | mixed_0.3": {
+   "seeds": 3,
+   "command_acc": [
+    94.45802770986147,
+    1.1025060520349377
+   ],
+   "slot_f1_dev": 87.43543100713897,
+   "intent_dev": 95.66548881036513,
+   "sent_wrong": 22,
+   "ask": 17.666666666666668,
+   "missed": 0,
+   "false_trigger": 1.3333333333333333
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | vilex_3x": {
+   "seeds": 3,
+   "command_acc": [
+    88.75305623471881,
+    0.8469686100581282
+   ],
+   "slot_f1_dev": 87.01038665506027,
+   "intent_dev": 96.23085983510012,
+   "sent_wrong": 44,
+   "ask": 19,
+   "missed": 0,
+   "false_trigger": 0.6666666666666666
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | orig": {
+   "seeds": 3,
+   "command_acc": [
+    91.9315403422983,
+    1.222493887530561
+   ],
+   "slot_f1_dev": 84.00820990394179,
+   "intent_dev": 95.02944640753827,
+   "sent_wrong": 31.333333333333332,
+   "ask": 18.666666666666668,
+   "missed": 0,
+   "false_trigger": 0.6666666666666666
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | mixed_0.3": {
+   "seeds": 3,
+   "command_acc": [
+    90.22004889975551,
+    2.644658637259652
+   ],
+   "slot_f1_dev": 80.92999602240013,
+   "intent_dev": 93.96937573616019,
+   "sent_wrong": 36.333333333333336,
+   "ask": 20,
+   "missed": 1,
+   "false_trigger": 0.3333333333333333
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | vilex_3x": {
+   "seeds": 3,
+   "command_acc": [
+    84.75957620211898,
+    1.4737686487388069
+   ],
+   "slot_f1_dev": 81.84033605679163,
+   "intent_dev": 94.11071849234393,
+   "sent_wrong": 56,
+   "ask": 22.333333333333332,
+   "missed": 1,
+   "false_trigger": 0
+  }
+ },
+ "threshold": {
+  "BiLSTM | orig | 0": {
+   "sent_right": 89.48655256723717,
+   "sent_wrong": 6.356968215158925,
+   "ask": 4.156479217603912,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | orig | 0.5": {
+   "sent_right": 88.99755501222494,
+   "sent_wrong": 5.215973920130399,
+   "ask": 5.786471067644662,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | orig | 0.7": {
+   "sent_right": 86.22656886715566,
+   "sent_wrong": 3.667481662591687,
+   "ask": 10.105949470252648,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | orig | 0.9": {
+   "sent_right": 81.01059494702527,
+   "sent_wrong": 2.2819885900570496,
+   "ask": 16.707416462917685,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | orig | 0.95": {
+   "sent_right": 78.15810920945395,
+   "sent_wrong": 1.466992665036675,
+   "ask": 20.37489812550937,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | mixed_0.3 | 0": {
+   "sent_right": 68.78565607171964,
+   "sent_wrong": 24.612876935615322,
+   "ask": 6.193969030154849,
+   "missed": 0.40749796251018744,
+   "false_trigger": 0.36447978793903246
+  },
+  "BiLSTM | mixed_0.3 | 0.5": {
+   "sent_right": 63.48818255908721,
+   "sent_wrong": 13.691931540342297,
+   "ask": 22.41238793806031,
+   "missed": 0.40749796251018744,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | mixed_0.3 | 0.7": {
+   "sent_right": 57.53871230643847,
+   "sent_wrong": 7.660961695191524,
+   "ask": 34.39282803585982,
+   "missed": 0.40749796251018744,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | mixed_0.3 | 0.9": {
+   "sent_right": 47.75876120619397,
+   "sent_wrong": 2.6079869600651997,
+   "ask": 49.225753871230644,
+   "missed": 0.40749796251018744,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | mixed_0.3 | 0.95": {
+   "sent_right": 42.13528932355338,
+   "sent_wrong": 1.2224938875305624,
+   "ask": 56.23471882640587,
+   "missed": 0.40749796251018744,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | vilex_3x | 0": {
+   "sent_right": 82.31458842705787,
+   "sent_wrong": 13.284433577832111,
+   "ask": 4.2379788101059495,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | vilex_3x | 0.5": {
+   "sent_right": 81.01059494702527,
+   "sent_wrong": 12.306438467807661,
+   "ask": 6.519967400162999,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | vilex_3x | 0.7": {
+   "sent_right": 77.26161369193154,
+   "sent_wrong": 9.535452322738386,
+   "ask": 13.039934800325998,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | vilex_3x | 0.9": {
+   "sent_right": 70.25264873675631,
+   "sent_wrong": 5.623471882640587,
+   "ask": 23.96088019559902,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "BiLSTM | vilex_3x | 0.95": {
+   "sent_right": 65.68867155664222,
+   "sent_wrong": 3.9119804400977993,
+   "ask": 30.23634881825591,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | orig | 0": {
+   "sent_right": 89.48655256723717,
+   "sent_wrong": 6.356968215158925,
+   "ask": 4.156479217603912,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | orig | 0.5": {
+   "sent_right": 88.9160554197229,
+   "sent_wrong": 5.215973920130399,
+   "ask": 5.8679706601467,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | orig | 0.7": {
+   "sent_right": 86.14506927465362,
+   "sent_wrong": 3.5859820700896496,
+   "ask": 10.268948655256724,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | orig | 0.9": {
+   "sent_right": 80.84759576202119,
+   "sent_wrong": 2.2004889975550124,
+   "ask": 16.951915240423798,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | orig | 0.95": {
+   "sent_right": 78.15810920945395,
+   "sent_wrong": 1.466992665036675,
+   "ask": 20.37489812550937,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | mixed_0.3 | 0": {
+   "sent_right": 68.78565607171964,
+   "sent_wrong": 24.612876935615322,
+   "ask": 6.112469437652812,
+   "missed": 0.4889975550122249,
+   "false_trigger": 0.36447978793903246
+  },
+  "BiLSTM int8 | mixed_0.3 | 0.5": {
+   "sent_right": 63.406682966585166,
+   "sent_wrong": 14.099429502852486,
+   "ask": 22.00488997555012,
+   "missed": 0.4889975550122249,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | mixed_0.3 | 0.7": {
+   "sent_right": 57.620211898940504,
+   "sent_wrong": 7.497962510187449,
+   "ask": 34.39282803585982,
+   "missed": 0.4889975550122249,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | mixed_0.3 | 0.9": {
+   "sent_right": 47.84026079869601,
+   "sent_wrong": 2.6079869600651997,
+   "ask": 49.06275468622657,
+   "missed": 0.4889975550122249,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | mixed_0.3 | 0.95": {
+   "sent_right": 41.972290138549305,
+   "sent_wrong": 1.0594947025264874,
+   "ask": 56.479217603911984,
+   "missed": 0.4889975550122249,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | vilex_3x | 0": {
+   "sent_right": 82.3960880195599,
+   "sent_wrong": 13.202933985330073,
+   "ask": 4.2379788101059495,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | vilex_3x | 0.5": {
+   "sent_right": 81.09209453952731,
+   "sent_wrong": 12.224938875305623,
+   "ask": 6.519967400162999,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | vilex_3x | 0.7": {
+   "sent_right": 77.1801140994295,
+   "sent_wrong": 9.453952730236349,
+   "ask": 13.202933985330073,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | vilex_3x | 0.9": {
+   "sent_right": 70.33414832925835,
+   "sent_wrong": 5.541972290138549,
+   "ask": 23.96088019559902,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "BiLSTM int8 | vilex_3x | 0.95": {
+   "sent_right": 65.77017114914426,
+   "sent_wrong": 3.9119804400977993,
+   "ask": 30.15484922575387,
+   "missed": 0.16299918500407498,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | orig | 0": {
+   "sent_right": 91.85004074979625,
+   "sent_wrong": 3.830480847595762,
+   "ask": 4.319478402607987,
+   "missed": 0.0,
+   "false_trigger": 0.06626905235255136
+  },
+  "XLM-R + A + B, cắt từ điển | orig | 0.5": {
+   "sent_right": 91.44254278728606,
+   "sent_wrong": 3.7489812550937245,
+   "ask": 4.808475957620212,
+   "missed": 0.0,
+   "false_trigger": 0.03313452617627568
+  },
+  "XLM-R + A + B, cắt từ điển | orig | 0.7": {
+   "sent_right": 90.54604726976365,
+   "sent_wrong": 3.504482477587612,
+   "ask": 5.949470252648736,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | orig | 0.9": {
+   "sent_right": 89.16055419722902,
+   "sent_wrong": 2.93398533007335,
+   "ask": 7.905460472697636,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | orig | 0.95": {
+   "sent_right": 88.42705786471068,
+   "sent_wrong": 2.852485737571312,
+   "ask": 8.720456397718012,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | mixed_0.3 | 0": {
+   "sent_right": 90.79054604726976,
+   "sent_wrong": 5.052974735126324,
+   "ask": 4.156479217603912,
+   "missed": 0.0,
+   "false_trigger": 0.13253810470510272
+  },
+  "XLM-R + A + B, cắt từ điển | mixed_0.3 | 0.5": {
+   "sent_right": 90.38304808475958,
+   "sent_wrong": 4.726976365118174,
+   "ask": 4.88997555012225,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | mixed_0.3 | 0.7": {
+   "sent_right": 88.99755501222494,
+   "sent_wrong": 4.156479217603912,
+   "ask": 6.845965770171149,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | mixed_0.3 | 0.9": {
+   "sent_right": 86.960065199674,
+   "sent_wrong": 3.0969845150774247,
+   "ask": 9.942950285248573,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | mixed_0.3 | 0.95": {
+   "sent_right": 85.81907090464547,
+   "sent_wrong": 2.852485737571312,
+   "ask": 11.328443357783211,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | vilex_3x | 0": {
+   "sent_right": 84.84107579462103,
+   "sent_wrong": 10.594947025264874,
+   "ask": 4.4824775876120615,
+   "missed": 0.08149959250203749,
+   "false_trigger": 0.06626905235255136
+  },
+  "XLM-R + A + B, cắt từ điển | vilex_3x | 0.5": {
+   "sent_right": 84.67807660961695,
+   "sent_wrong": 10.350448247758761,
+   "ask": 4.88997555012225,
+   "missed": 0.08149959250203749,
+   "false_trigger": 0.03313452617627568
+  },
+  "XLM-R + A + B, cắt từ điển | vilex_3x | 0.7": {
+   "sent_right": 83.94458027709861,
+   "sent_wrong": 9.698451507742462,
+   "ask": 6.275468622656887,
+   "missed": 0.08149959250203749,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | vilex_3x | 0.9": {
+   "sent_right": 82.72208638956805,
+   "sent_wrong": 8.80195599022005,
+   "ask": 8.394458027709861,
+   "missed": 0.08149959250203749,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển | vilex_3x | 0.95": {
+   "sent_right": 81.66259168704157,
+   "sent_wrong": 7.986960065199674,
+   "ask": 10.268948655256724,
+   "missed": 0.08149959250203749,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | orig | 0": {
+   "sent_right": 91.27954360228199,
+   "sent_wrong": 4.400977995110025,
+   "ask": 4.319478402607987,
+   "missed": 0.0,
+   "false_trigger": 0.03313452617627568
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | orig | 0.5": {
+   "sent_right": 91.27954360228199,
+   "sent_wrong": 4.2379788101059495,
+   "ask": 4.4824775876120615,
+   "missed": 0.0,
+   "false_trigger": 0.03313452617627568
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | orig | 0.7": {
+   "sent_right": 90.38304808475958,
+   "sent_wrong": 3.993480032599837,
+   "ask": 5.623471882640587,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | orig | 0.9": {
+   "sent_right": 89.32355338223309,
+   "sent_wrong": 3.0969845150774247,
+   "ask": 7.579462102689487,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | orig | 0.95": {
+   "sent_right": 87.85656071719642,
+   "sent_wrong": 2.7709861450692745,
+   "ask": 9.372453137734311,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | mixed_0.3 | 0": {
+   "sent_right": 90.30154849225754,
+   "sent_wrong": 5.378973105134475,
+   "ask": 4.319478402607987,
+   "missed": 0.0,
+   "false_trigger": 0.13253810470510272
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | mixed_0.3 | 0.5": {
+   "sent_right": 90.2200488997555,
+   "sent_wrong": 4.319478402607987,
+   "ask": 5.460472697636511,
+   "missed": 0.0,
+   "false_trigger": 0.03313452617627568
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | mixed_0.3 | 0.7": {
+   "sent_right": 88.83455582722087,
+   "sent_wrong": 3.5859820700896496,
+   "ask": 7.579462102689487,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | mixed_0.3 | 0.9": {
+   "sent_right": 86.38956805215975,
+   "sent_wrong": 3.015484922575387,
+   "ask": 10.594947025264874,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | mixed_0.3 | 0.95": {
+   "sent_right": 84.27057864710676,
+   "sent_wrong": 2.6894865525672373,
+   "ask": 13.039934800325998,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | vilex_3x | 0": {
+   "sent_right": 84.59657701711491,
+   "sent_wrong": 10.75794621026895,
+   "ask": 4.645476772616137,
+   "missed": 0.0,
+   "false_trigger": 0.06626905235255136
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | vilex_3x | 0.5": {
+   "sent_right": 84.51507742461288,
+   "sent_wrong": 10.594947025264874,
+   "ask": 4.88997555012225,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | vilex_3x | 0.7": {
+   "sent_right": 83.37408312958435,
+   "sent_wrong": 9.290953545232274,
+   "ask": 7.334963325183374,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | vilex_3x | 0.9": {
+   "sent_right": 82.07008964955175,
+   "sent_wrong": 8.312958435207824,
+   "ask": 9.616951915240424,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 | vilex_3x | 0.95": {
+   "sent_right": 80.76609616951916,
+   "sent_wrong": 7.905460472697636,
+   "ask": 11.328443357783211,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | orig | 0": {
+   "sent_right": 87.77506112469437,
+   "sent_wrong": 7.660961695191524,
+   "ask": 4.563977180114099,
+   "missed": 0.0,
+   "false_trigger": 0.06626905235255136
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | orig | 0.5": {
+   "sent_right": 85.98207008964955,
+   "sent_wrong": 4.9714751426242865,
+   "ask": 9.04645476772616,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | orig | 0.7": {
+   "sent_right": 83.0480847595762,
+   "sent_wrong": 3.341483292583537,
+   "ask": 13.610431947840262,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | orig | 0.9": {
+   "sent_right": 75.95762021189894,
+   "sent_wrong": 2.2004889975550124,
+   "ask": 21.841890790546046,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | orig | 0.95": {
+   "sent_right": 69.27465362673186,
+   "sent_wrong": 1.466992665036675,
+   "ask": 29.258353708231457,
+   "missed": 0.0,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | mixed_0.3 | 0": {
+   "sent_right": 85.98207008964955,
+   "sent_wrong": 8.883455582722087,
+   "ask": 4.88997555012225,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.03313452617627568
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | mixed_0.3 | 0.5": {
+   "sent_right": 83.21108394458028,
+   "sent_wrong": 5.786471067644662,
+   "ask": 10.75794621026895,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | mixed_0.3 | 0.7": {
+   "sent_right": 78.4841075794621,
+   "sent_wrong": 3.667481662591687,
+   "ask": 17.6039119804401,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | mixed_0.3 | 0.9": {
+   "sent_right": 67.31866340668297,
+   "sent_wrong": 2.037489812550937,
+   "ask": 30.399348003259984,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | mixed_0.3 | 0.95": {
+   "sent_right": 59.73920130399348,
+   "sent_wrong": 1.2224938875305624,
+   "ask": 38.79380603096985,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | vilex_3x | 0": {
+   "sent_right": 80.60309698451508,
+   "sent_wrong": 13.691931540342297,
+   "ask": 5.460472697636511,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | vilex_3x | 0.5": {
+   "sent_right": 78.72860635696821,
+   "sent_wrong": 9.7799511002445,
+   "ask": 11.246943765281173,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | vilex_3x | 0.7": {
+   "sent_right": 75.79462102689486,
+   "sent_wrong": 7.090464547677262,
+   "ask": 16.87041564792176,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | vilex_3x | 0.9": {
+   "sent_right": 69.03015484922575,
+   "sent_wrong": 4.726976365118174,
+   "ask": 25.99837000814996,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.0
+  },
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp | vilex_3x | 0.95": {
+   "sent_right": 64.22167889160554,
+   "sent_wrong": 3.830480847595762,
+   "ask": 31.703341483292583,
+   "missed": 0.24449877750611246,
+   "false_trigger": 0.0
+  }
+ },
+ "bootstrap": {
+  "Mô hình cuối − BiLSTM | orig": [
+   1.9559902200489,
+   0.3259983700081502,
+   3.667481662591687
+  ],
+  "Mô hình cuối − BiLSTM | mixed_0.3": [
+   21.597392013039936,
+   17.92991035044825,
+   25.264873675631623
+  ],
+  "Mô hình cuối − BiLSTM | vilex_3x": [
+   1.8744906275468625,
+   -0.08149959250203738,
+   3.830480847595762
+  ],
+  "Mô hình cuối − BiLSTM + sửa câu trước | orig": [
+   1.9559902200489,
+   0.3259983700081502,
+   3.667481662591687
+  ],
+  "Mô hình cuối − BiLSTM + sửa câu trước | mixed_0.3": [
+   0.8964955175224125,
+   -0.8149959250203749,
+   2.6894865525672373
+  ],
+  "Mô hình cuối − BiLSTM + sửa câu trước | vilex_3x": [
+   1.140994295028525,
+   -0.8964955175224125,
+   3.2599837000815
+  ],
+  "Mô hình cuối − XLM-R | orig": [
+   0.16299918500407504,
+   -0.7334963325183372,
+   1.0594947025264874
+  ],
+  "Mô hình cuối − XLM-R | mixed_0.3": [
+   41.97229013854931,
+   37.73431132844336,
+   46.2917685411573
+  ],
+  "Mô hình cuối − XLM-R | vilex_3x": [
+   1.7114914425427872,
+   0.4074979625101875,
+   3.1784841075794623
+  ],
+  "XLM-R + A + B, cắt từ điển − XLM-R + A + B | orig": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "XLM-R + A + B, cắt từ điển − XLM-R + A + B | mixed_0.3": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "XLM-R + A + B, cắt từ điển − XLM-R + A + B | vilex_3x": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "XLM-R + A + B, cắt từ điển + int8 − XLM-R + A + B | orig": [
+   -0.5704971475142625,
+   -1.2224938875305624,
+   0.0
+  ],
+  "XLM-R + A + B, cắt từ điển + int8 − XLM-R + A + B | mixed_0.3": [
+   -0.4889975550122249,
+   -1.140994295028525,
+   0.08149959250203749
+  ],
+  "XLM-R + A + B, cắt từ điển + int8 − XLM-R + A + B | vilex_3x": [
+   -0.16299918500407498,
+   -0.7334963325183375,
+   0.40749796251018744
+  ],
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp − XLM-R + A + B | orig": [
+   -4.074979625101875,
+   -5.704971475142624,
+   -2.6079869600651997
+  ],
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp − XLM-R + A + B | mixed_0.3": [
+   -4.726976365118175,
+   -6.275468622656888,
+   -3.2599837000814995
+  ],
+  "XLM-R + A + B, cắt từ điển + int8 mọi lớp − XLM-R + A + B | vilex_3x": [
+   -4.156479217603912,
+   -5.786471067644663,
+   -2.6079869600651993
+  ],
+  "BiLSTM int8 − BiLSTM | orig": [
+   0.0,
+   -0.24449877750611246,
+   0.24449877750611246
+  ],
+  "BiLSTM int8 − BiLSTM | mixed_0.3": [
+   -0.08149959250203749,
+   -0.48899755501222486,
+   0.24449877750611246
+  ],
+  "BiLSTM int8 − BiLSTM | vilex_3x": [
+   0.08149959250203749,
+   0.0,
+   0.24449877750611246
+  ]
+ },
+ "names_in_train": 287,
+ "addresses": 287,
+ "ceiling": {
+  "orig": {
+   "command_acc": 100.0,
+   "wrong_address": 0
+  },
+  "mixed_0.3": {
+   "command_acc": 100.0,
+   "wrong_address": 0
+  },
+  "vilex_3x": {
+   "command_acc": 93.64303178484109,
+   "wrong_address": 26
+  }
+ },
+ "cost": [
+  {
+   "model": "b1_bilstm_wd",
+   "variant": "fp32",
+   "threads": 1,
+   "n": 200,
+   "vocab": 1822,
+   "file_mb": 4.905318,
+   "ram_mb": 251.465728,
+   "ram_import_mb": 209.092608,
+   "ms_median": 5.187249998925836,
+   "ms_p95": 8.317300000271644,
+   "on_battery": false,
+   "repeats": 2
+  },
+  {
+   "model": "b1_bilstm_wd",
+   "variant": "fp32",
+   "threads": 4,
+   "n": 200,
+   "vocab": 1822,
+   "file_mb": 4.905318,
+   "ram_mb": 253.075456,
+   "ram_import_mb": 209.862656,
+   "ms_median": 5.778449999525037,
+   "ms_p95": 8.953850001489627,
+   "on_battery": false,
+   "repeats": 2
+  },
+  {
+   "model": "b1_bilstm_wd",
+   "variant": "fp32-fixfirst",
+   "threads": 1,
+   "n": 200,
+   "vocab": 1822,
+   "file_mb": 4.905318,
+   "ram_mb": 268.46822399999996,
+   "ram_import_mb": 209.338368,
+   "ms_median": 5.50564999866765,
+   "ms_p95": 8.324550000907038,
+   "on_battery": false,
+   "repeats": 2
+  },
+  {
+   "model": "b1_bilstm_wd",
+   "variant": "fp32-fixfirst",
+   "threads": 4,
+   "n": 200,
+   "vocab": 1822,
+   "file_mb": 4.905318,
+   "ram_mb": 269.70112,
+   "ram_import_mb": 208.953344,
+   "ms_median": 5.597225000201433,
+   "ms_p95": 8.955199999036267,
+   "on_battery": false,
+   "repeats": 2
+  },
+  {
+   "model": "b1_bilstm_wd",
+   "variant": "int8",
+   "threads": 1,
+   "n": 200,
+   "vocab": 1822,
+   "file_mb": 2.417958,
+   "ram_mb": 282.169344,
+   "ram_import_mb": 209.240064,
+   "ms_median": 7.557550001365598,
+   "ms_p95": 11.768799999117618,
+   "on_battery": false,
+   "repeats": 1
+  },
+  {
+   "model": "g4_b2_sub0.5_noise0.5",
+   "variant": "fp32",
+   "threads": 1,
+   "n": 200,
+   "vocab": 250002,
+   "file_mb": 1132.681309,
+   "ram_mb": 1896.4479999999999,
+   "ram_import_mb": 209.293312,
+   "ms_median": 103.16497499934485,
+   "ms_p95": 141.62455000041518,
+   "on_battery": false,
+   "repeats": 2
+  },
+  {
+   "model": "g4_b2_sub0.5_noise0.5",
+   "variant": "fp32",
+   "threads": 4,
+   "n": 200,
+   "vocab": 250002,
+   "file_mb": 1132.681309,
+   "ram_mb": 1898.0290559999999,
+   "ram_import_mb": 209.948672,
+   "ms_median": 42.942824999045115,
+   "ms_p95": 56.960899999467074,
+   "on_battery": false,
+   "repeats": 2
+  },
+  {
+   "model": "g4_b2_sub0.5_noise0.5",
+   "variant": "trim",
+   "threads": 1,
+   "n": 200,
+   "vocab": 4776,
+   "file_mb": 359.933597,
+   "ram_mb": 835.6638720000001,
+   "ram_import_mb": 209.178624,
+   "ms_median": 92.49314999942726,
+   "ms_p95": 122.43149999994785,
+   "on_battery": false,
+   "repeats": 2
+  },
+  {
+   "model": "g4_b2_sub0.5_noise0.5",
+   "variant": "trim",
+   "threads": 4,
+   "n": 200,
+   "vocab": 4776,
+   "file_mb": 359.933597,
+   "ram_mb": 834.1053440000001,
+   "ram_import_mb": 209.211392,
+   "ms_median": 41.00422500050627,
+   "ms_p95": 52.090200000748155,
+   "on_battery": false,
+   "repeats": 2
+  },
+  {
+   "model": "g4_b2_sub0.5_noise0.5",
+   "variant": "trim-int8",
+   "threads": 1,
+   "n": 200,
+   "vocab": 4776,
+   "file_mb": 187.998283,
+   "ram_mb": 771.401728,
+   "ram_import_mb": 209.637376,
+   "ms_median": 71.05385000159004,
+   "ms_p95": 99.15854999962903,
+   "on_battery": false,
+   "repeats": 2
+  },
+  {
+   "model": "g4_b2_sub0.5_noise0.5",
+   "variant": "trim-int8",
+   "threads": 4,
+   "n": 200,
+   "vocab": 4776,
+   "file_mb": 187.998283,
+   "ram_mb": 780.750848,
+   "ram_import_mb": 209.174528,
+   "ms_median": 38.25884999969276,
+   "ms_p95": 48.307050001312746,
+   "on_battery": false,
+   "repeats": 2
+  }
+ ]
+}
