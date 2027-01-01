@@ -257,15 +257,21 @@ def step_report(args):
                     res["threshold"][f"{name} | {s} | {c}"] = {
                         **{k: 100 * n[k] / m for k in ("sent_right", "sent_wrong", "ask", "missed")},
                         "false_trigger": 100 * n["false_trigger"] / (n["false_trigger"] + n["quiet"])}
-    # paired bootstrap theo câu, như mọi phép so khác của đồ án
+    # paired bootstrap theo câu và hiệu chỉnh Holm trên mọi so sánh ở đây, như các phép so khác của đồ án
+    from ablation_analysis import holm
+    rows = []
     idx = np.random.default_rng(0).integers(0, home.sum(), (10000, home.sum()))
     for a, b in (("Mô hình cuối", "BiLSTM"), ("Mô hình cuối", "BiLSTM + sửa câu trước"), ("Mô hình cuối", "XLM-R"),
                  ("XLM-R + A + B, cắt từ điển", "XLM-R + A + B"), ("XLM-R + A + B, cắt từ điển + int8", "XLM-R + A + B"),
                  ("XLM-R + A + B, cắt từ điển + int8 mọi lớp", "XLM-R + A + B"), ("BiLSTM int8", "BiLSTM")):
         for s in SETS if (a, "orig") in right and (b, "orig") in right else ():
             d = 100 * (right[a, s].mean(0) - right[b, s].mean(0))
-            lo, hi = np.percentile(d[idx].mean(1), [2.5, 97.5])
-            res["bootstrap"][f"{a} − {b} | {s}"] = [d.mean(), lo, hi]
+            boot = d[idx].mean(1)
+            lo, hi = np.percentile(boot, [2.5, 97.5])
+            rows.append({"name": f"{a} − {b} | {s}", "diff": d.mean(), "ci95": [lo, hi],
+                         "p": float(min(1.0, 2 * max(min((boot <= 0).mean(), (boot >= 0).mean()), 1 / len(boot))))})
+    holm(rows)
+    res["bootstrap"] = {r.pop("name"): r for r in rows}
     runs = defaultdict(list)
     for c in read_jsonl(CACHE / "cost.jsonl"):
         runs[c["model"], c["variant"], c["threads"]].append(c)
@@ -275,7 +281,7 @@ def step_report(args):
     for part in ("commands", "threshold", "bootstrap"):
         print(f"== {part}")
         for k, v in res[part].items():
-            print(f"{k:42s}", {a: np.round(b, 2).tolist() for a, b in v.items()} if isinstance(v, dict) else np.round(v, 2).tolist())
+            print(f"{k:42s}", {a: b if isinstance(b, bool) else np.round(b, 4).tolist() for a, b in v.items()})
     for c in res["cost"]:
         print({k: round(v, 1) if isinstance(v, float) else v for k, v in c.items()})
 
