@@ -1,9 +1,9 @@
 """Kernel Kaggle (GPU): chạy danh sách job "config:seed" rồi nén kết quả vào /kaggle/working/runs.zip.
 Danh sách JOBS (và SPLITS) được push_kernel.sh chèn vào đầu file.
 GĐ4: sau mỗi job, chạy luôn eval_suite trên GPU: --split dev (có metric) và --split test (CHỈ lưu dự đoán).
-P0-B: SPLITS mặc định chỉ ["dev"]. Chỉ thêm "test" cho lần chấm test duy nhất của GĐ5, sau preregistration (P0-7).
+P0-B: SPLITS mặc định chỉ ["dev"]. Chỉ thêm "test" cho lần chấm test duy nhất của mô hình cuối (P0-7).
 P0-4: sau eval_suite, model.pt chuyển sang /kaggle/working/models/<run_id>.pt (KHÔNG vào runs.zip, 531 MB/run);
-tải về máy chỉ runs.zip (kaggle kernels output ... --file-pattern "runs\.zip"), model tải riêng khi cần (P0-5, P0-7)."""
+tải về máy chỉ runs.zip (kaggle kernels output ... --file-pattern "runs\.zip"), model tải riêng khi cần."""
 import glob
 import os
 import shutil

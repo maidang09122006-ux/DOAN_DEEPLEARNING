@@ -6,7 +6,7 @@ Chạy:  python -I -X utf8 scripts/make_eval_sets.py [--split dev|test]
   Dev có thêm select_mixed_0.3 (seed 777): CHỈ dùng để chọn siêu tham số GĐ4, không báo cáo.
 Output: data/processed/vnslu/eval_sets/dev/<tên>.jsonl + sets_report.json
   orig, nodiac_1.0, {nodiac,telex,abbrev,mixed}_{0.1,0.3,0.5}   (trục B)
-  swap_seen, swap_unseen, mask                                  (trục A, RQ2)
+  swap_seen, swap_unseen, mask                                  (trục A)
 Kho giá trị unseen cho swap lấy từ dev; không đụng văn bản test.
 """
 import json

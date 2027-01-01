@@ -24,7 +24,7 @@ B1+char dùng **đúng** cấu hình này. Chỉ khác B1 ở phần char-CNN, n
 
 Số mẫu ở dev: 2.154 slot seen, 442 partial, **80 new**. Nhóm new rất nhỏ nên recall dao động khoảng ±5 điểm giữa các seed.
 
-> **[Cập nhật 09/12]** Số của B1 và B1+char ở bảng bỏ dấu dưới đây bị ảnh hưởng bởi lỗi vector `<unk>` (xem §5 mục 3). Bản sửa có word dropout đạt Slot F1 khoảng 25 khi bỏ dấu hoàn toàn, so với 7,7 của bản gốc. Xem `docs/gd3_results.md` §4.
+> Lưu ý: số của B1 và B1+char ở bảng bỏ dấu dưới đây bị ảnh hưởng bởi lỗi vector `<unk>` (xem §5 mục 3). Bản sửa có word dropout đạt Slot F1 khoảng 25 khi bỏ dấu hoàn toàn, so với 7,7 của bản gốc. Xem `docs/gd3_results.md` §4.
 
 ## 3. Dev bỏ dấu (mô hình chỉ học trên dữ liệu sạch)
 | Mô hình | Intent Acc | Slot F1 | Utt Acc |
@@ -49,17 +49,17 @@ Số mẫu ở dev: 2.154 slot seen, 442 partial, **80 new**. Nhóm new rất nh
 2. **Char-CNN chỉ giúp rất ít trên dữ liệu sạch:**
    - Slot F1 tăng khoảng +0,7 và Utt Acc khoảng +1,3. Mức tăng này chỉ cỡ 1–2 lần std, cần kiểm định thống kê trước khi kết luận.
    - Trên nhóm new thì char-CNN **không giúp được gì**.
-3. **Mất dấu làm cả hai BiLSTM sụp đổ, nặng hơn cả CRF.** Đây là phát hiện quan trọng cho RQ1:
-   - **[Sửa 09/12 sau khi rà soát]** Khi bỏ dấu, **52,3%** âm tiết dev thành OOV, không phải "gần như tất cả" như bản trước. 48% còn lại vẫn nằm trong vocab nhưng là **một từ khác** ("bàn" → "ban"), nên mô hình nhận vào tín hiệu sai chứ không chỉ thiếu tín hiệu.
+3. **Mất dấu làm cả hai BiLSTM sụp đổ, nặng hơn cả CRF.**
+   - Khi bỏ dấu, **52,3%** âm tiết dev thành OOV. 48% còn lại vẫn nằm trong vocab nhưng là **một từ khác** ("bàn" → "ban"), nên mô hình nhận vào tín hiệu sai chứ không chỉ thiếu tín hiệu.
    - **Có một yếu tố gây nhiễu (confound) do cài đặt:** vocab lấy `min_freq=1` và không có word dropout. Vì vậy vector `<unk>` **không bao giờ được huấn luyện** và giữ nguyên giá trị khởi tạo ngẫu nhiên. Mọi từ OOV khi suy luận đều bị đưa vào một vector nhiễu.
      - OOV trên dev sạch chỉ 0,7%, nhưng trong slot nhóm new là **27,9%** (partial 2,9%, seen 0%). Vậy B1 bị thiệt ở chính nhóm new và ở tập bỏ dấu.
    - Char-CNN cũng không cứu được. Nhưng vì confound trên, **chưa đủ bằng chứng** để kết luận "mô hình không dùng kênh ký tự". Có thể là kênh ký tự có tín hiệu nhưng bị vector UNK ngẫu nhiên lấn át.
-   - → Sẽ kiểm tra lại bằng biến thể B1/B1+char có **word dropout** (thay ngẫu nhiên âm tiết bằng `<unk>` với xác suất nhỏ khi huấn luyện, theo cách làm phổ biến của Lample et al. 2016). Đây vừa là cách sửa baseline cho công bằng, vừa là ứng viên cải tiến cho GĐ4.
+   - → GĐ3 kiểm tra lại bằng biến thể B1/B1+char có **word dropout** (thay ngẫu nhiên âm tiết bằng `<unk>` với xác suất nhỏ khi huấn luyện, theo cách làm phổ biến của Lample et al. 2016). Kết quả: `docs/gd3_results.md` §4.
 4. **Shift theo miền lớn hơn shift theo cấu trúc câu:**
    - Miền nhà thông minh gần như đã giải xong (khoảng 98), toàn bộ phần khó nằm ở miền trợ lý ảo (73–82).
    - Câu có 3+ slot **không** khó hơn câu có 1 slot. Vậy giả thuyết "test khó vì câu có nhiều slot hơn" (nêu ở GĐ1) **không được dữ liệu dev ủng hộ**. Nguồn khó chính là miền và giá trị chưa gặp.
 
-## 6. Reproduction check trên PhoATIS: Gate G2 ĐẠT (08/12/2026)
+## 6. Kiểm tra tái lập trên PhoATIS: đạt (08/12/2026)
 
 - Kaggle notebook private `ds201-gd2-repro-phoatis`, chạy trên GPU (log ghi `device cuda`).
 - Cấu hình `configs/repro_phoatis_xlmr.yaml`: JointBERT+CRF XLM-R-base, 50 epoch, không dừng sớm, chọn checkpoint theo mean(intent, slot) trên dev.
@@ -77,7 +77,7 @@ Số mẫu ở dev: 2.154 slot seen, 442 partial, **80 new**. Nhóm new rất nh
 - Trên dev PhoATIS, mô hình đạt 98,40 / 96,63 / 88,60.
 
 Ghi chú:
-- **[Rà soát 09/12]** "Utt Acc" của nhóm tính là intent đúng và mọi span đúng. Paper tính Sentence Acc bằng cách khớp **toàn bộ chuỗi nhãn**. Tính lại theo cách của paper được 84,77 / 86,00 / 85,55, trung bình 85,44, vẫn khớp với 85,39. Kết luận của Gate G2 không đổi.
+- "Utt Acc" của nhóm tính là intent đúng và mọi span đúng. Paper tính Sentence Acc bằng cách khớp **toàn bộ chuỗi nhãn**. Tính lại theo cách của paper được 84,77 / 86,00 / 85,55, trung bình 85,44, vẫn khớp với 85,39.
 - Paper báo cáo trung bình qua nhiều lần chạy với các seed khác nhau (5 seed, theo Dao và cs. 2021). Nhóm chạy 3 seed, nên so sánh ở mức "nằm trong dao động" là hợp lý.
 - PhoATIS gốc vốn có dấu. Khi bỏ dấu, Intent còn 69 và Slot F1 chỉ còn 8. Như vậy kể cả XLM-R dùng tokenizer subword cũng **sụp với văn bản không dấu** nếu chỉ học trên dữ liệu sạch. Đây là thêm một bằng chứng cho trục B: kiến trúc mạnh hơn thôi chưa giải quyết được vấn đề.
 
@@ -100,16 +100,14 @@ Slot F1 theo miền: nhà thông minh B2 98,7 / B3 97,6; trợ lý ảo B2 85,1 
 Huấn luyện: B2 dừng sớm ở 18–36 epoch (best epoch 26, 9, 8); B3 dừng ở 22–30 epoch (best epoch 20, 20, 12). Mỗi seed mất 28–63 phút trên GPU.
 
 **Nhận xét**
-1. **Thứ tự theo Slot F1:** B2 > B3 > B1+char > B1 > B0. Khoảng cách B2 so với B1+char là khoảng +2,4 điểm, lớn hơn nhiều std, nên đủ chắc để nói B2 tốt hơn. Chưa có kiểm định bootstrap (làm ở GĐ3).
+1. **Thứ tự theo Slot F1:** B2 > B3 > B1+char > B1 > B0. Khoảng cách B2 so với B1+char là khoảng +2,4 điểm, lớn hơn nhiều std, nên đủ chắc để nói B2 tốt hơn. Kiểm định bootstrap ở `docs/gd3_results.md` §5.
 2. **Hai Transformer đánh đổi nhau:**
    - B2 hơn ở Slot F1 và nhóm giá trị đã gặp (93,5 so với 90,6).
    - B3 hơn ở Intent Acc (96,8 so với 96,2), ở nhóm new (66,3 so với 60,0) và có gap nhỏ nhất (12,6).
-   - Phần B3 hơn ở nhóm new có std lớn (nhóm new chỉ có 80 mẫu), nên đừng kết luận mạnh.
-3. **B3 bị trần do tách từ:** khi tách bằng underthesea, trần Slot F1 cấp âm tiết trên dev là 97,9, vì ranh giới từ cắt ngang span ở ~~khoảng 137/1.415 câu~~ **65/1.415 câu** [đính chính 12/12, `scripts/arch_figures.py`: con số 137 thực ra là số câu *fallback*, tức underthesea tách lệch âm tiết, vd. “77%” → “77 %”, nên code giữ nguyên âm tiết và B3 nhận cả câu không tách từ. Trần 97,9 không đổi]. Có thể giải thích một phần việc B3 thua B2 ở nhóm seen. Chưa kiểm chứng bằng thực nghiệm.
+   - Phần B3 hơn ở nhóm new có std lớn (nhóm new chỉ có 80 mẫu), nên chưa kết luận được.
+3. **B3 bị trần do tách từ:** khi tách bằng underthesea, trần Slot F1 cấp âm tiết trên dev là 97,9, vì ranh giới từ cắt ngang span ở **65/1.415 câu** (`scripts/arch_figures.py`). Ở 137 câu khác, underthesea tách lệch âm tiết (vd. “77%” → “77 %”), nên code giữ nguyên âm tiết và B3 nhận cả câu không tách từ. Điều này có thể giải thích một phần việc B3 thua B2 ở nhóm seen. Chưa kiểm chứng bằng thực nghiệm.
 4. **Value shift vẫn còn ở mô hình mạnh nhất:** gap còn 12,6–14,6 điểm. Recall nhóm new là 60–66, nên trục A vẫn là vấn đề mở ngay cả khi dùng pretrained.
 5. **Pretrained không cứu được nhiễu mất dấu.** Cả XLM-R lẫn PhoBERT đều sụp, nên "đổi sang kiến trúc mạnh hơn" không giải quyết trục B. Kết quả này cùng chiều với reproduction trên PhoATIS (§6).
-6. **Khác biệt về cấu hình khi so sánh:** B2/B3 dùng patience 10, B1 dùng patience 5. Chênh lệch lớn nên không ảnh hưởng thứ tự, nhưng khi viết báo cáo phải ghi rõ.
+6. **Khác biệt về cấu hình khi so sánh:** B2/B3 dùng patience 10, B1 dùng patience 5. Chênh lệch lớn nên không ảnh hưởng thứ tự. Từ GĐ3, BiLSTM có word dropout cũng dùng patience 10.
 
-## 8. Phần tiếp theo
-- Chấm test và chẩn đoán sâu: `docs/gd3_results.md`.
-- B3: kể cả khi đoán đúng 100% ở mức từ, Slot F1 trên dev sau khi chuyển về mức âm tiết cũng chỉ đạt tối đa **97,9**, vì ranh giới từ cắt ngang span. Con số này sẽ được ghi cạnh kết quả của B3.
+Chấm test và chẩn đoán sâu: `docs/gd3_results.md`.

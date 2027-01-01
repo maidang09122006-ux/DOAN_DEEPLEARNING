@@ -1,4 +1,4 @@
-# Hình kiến trúc K1–K3 (P0-A2)
+# Hình kiến trúc các mô hình
 
 Sinh bởi `scripts/arch_figures.py`. Không đọc file test. Hình ở `docs/fig/arch/`.
 
@@ -25,7 +25,7 @@ Câu ví dụ (dev, id `6484941519e040a5ba5e4b5e`): “kiểm tra đèn tròn tr
 | B3 trên dev: âm tiết / từ | 1,12 | như trên |
 | B3: trần Slot F1 dev do tách từ, số câu bị cắt ngang span | 97,9, 65 | như trên |
 
-**Đính chính `gd2_results.md` §7 mục 3:** trần 97,9 đúng, nhưng 137/1.415 là số câu *fallback* (underthesea tách lệch âm tiết), không phải số câu bị cắt ngang span (65).
+Trần Slot F1 của B3 thấp hơn 100 vì 65 câu có ranh giới từ cắt ngang span. 137 câu fallback giữ nguyên âm tiết nên không bị cắt.
 
 Ranh giới subword trên K3 là **sơ đồ** (máy không có tokenizer XLM-R/PhoBERT); hình ghi rõ điều này.
 

@@ -36,7 +36,7 @@ class BiLSTMJoint(nn.Module):
         self.labels = labels
         self.vocab = Vocab(train_rows, min_freq=m.get("min_freq", 1))
         self.use_char = m.get("char_cnn", False)
-        # word dropout (GĐ3, sửa lỗi rà soát 09/12): khi huấn luyện, thay âm tiết bằng <unk> với xác suất p
+        # word dropout (GĐ3, docs/gd3_results.md §4): khi huấn luyện, thay âm tiết bằng <unk> với xác suất p
         # để vector <unk> được học; kênh ký tự vẫn thấy chữ thật
         self.word_dropout = m.get("word_dropout", 0.0)
         self.emb = nn.Embedding(len(self.vocab.itos), m.get("emb_dim", 200), padding_idx=0)

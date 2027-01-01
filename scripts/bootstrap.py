@@ -1,4 +1,4 @@
-"""GĐ3 §7: paired bootstrap theo câu (Dror et al. 2018), 10.000 lần lấy mẫu lại.
+"""GĐ3: paired bootstrap theo câu (Dror et al. 2018), 10.000 lần lấy mẫu lại.
 
 Mỗi lần lấy mẫu: cùng một bộ chỉ số câu cho cả hai phía; metric tính cho TỪNG seed rồi lấy trung bình
 qua seed của mỗi phía; hiệu = A - B. Báo hiệu quan sát, khoảng tin cậy 95% (percentile), và p một phía

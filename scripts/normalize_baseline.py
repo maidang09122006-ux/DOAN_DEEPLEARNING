@@ -1,4 +1,4 @@
-"""GĐ4 §2.3: đối thủ "chuẩn hóa trước rồi mới hiểu câu" (restore-then-parse), tự cài, chỉ dùng TRAIN.
+"""GĐ4: đối thủ "chuẩn hóa trước rồi mới hiểu câu" (restore-then-parse), tự cài, chỉ dùng TRAIN.
 
 Với mỗi token đầu vào, tập ứng viên gồm:
   - chính token đó;

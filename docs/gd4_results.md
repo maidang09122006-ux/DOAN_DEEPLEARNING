@@ -53,6 +53,8 @@ Trong ngoặc: sau khi "sửa câu trước" (restore-then-parse), nếu có.
 | B1wd gốc + sửa trước | 94,8 ± 0,1 | 79,4 ± 0,3 | 59,8 | 79,2 ± 0,3 | 78,0 ± 0,3 | 79,4 ± 0,3 | 79,4 | 78,4 ± 0,3 | 77,2 ± 0,4 | n/a |
 | B1wd + B | 95,5 ± 0,3 | 80,1 ± 0,4 | 61,5 | 74,3 ± 0,5 | 51,1 ± 0,8 | 72,7 ± 0,1 | 79,7 | 79,1 ± 0,3 | 77,3 ± 0,3 | 61,1 ± 0,5 |
 
+Ba mô hình gốc được dự đoán lại cùng lúc với các tập nhiễu, nên số trên câu sạch của B2 và B3 có thể lệch tối đa 0,03 điểm so với bảng ở `docs/gd3_results.md` (GPU cho kết quả khác nhau ở 1–2 câu).
+
 Bootstrap trên test (`docs/gd4_bootstrap_test_table.md`): 8 trong 9 so sánh chính bác bỏ H0 sau Holm; **một so sánh không** (xem §4).
 
 ## 4. Bootstrap có hiệu chỉnh Holm (dev và test)
@@ -95,9 +97,9 @@ Lưu ý: bootstrap chỉ lấy mẫu lại câu, không phản ánh dao động 
 ## 6. Hạn chế
 - Grid chỉ trên 1 seed; q và p chọn theo chênh lệch nhỏ (q: 0,1–0,4 điểm). p = 0,5 là biên trên của grid.
 - Thí nghiệm "nhiễu chưa thấy" (không Telex) chỉ có 1 seed.
-- Nhiễu huấn luyện và nhiễu tự sinh khi đánh giá **dùng chung bộ sinh và bảng viết tắt** của nhóm. Nhiễu ViLexNorm độc lập hơn nhưng là bình luận mạng xã hội áp lên câu lệnh, không phải nhiễu thật của chính câu lệnh. Nhóm đã quyết định không làm tập gõ tay và không để LLM tự sinh nhiễu.
+- Nhiễu huấn luyện và nhiễu tự sinh khi đánh giá **dùng chung bộ sinh và bảng viết tắt** của nhóm. Nhiễu ViLexNorm độc lập hơn nhưng là bình luận mạng xã hội áp lên câu lệnh, không phải nhiễu thật của chính câu lệnh. Đồ án không có tập câu lệnh do người gõ sai thật.
 - Ánh xạ nhiễu ViLexNorm rút từ **dev + test của ViLexNorm** và chỉ dùng để đánh giá; ViLexNorm train chưa dùng.
 - Đối thủ "sửa câu trước" do nhóm tự cài (bigram + Viterbi), có thể kém xa các hệ thống chuẩn hóa chuyên dụng; phần Telex và viết tắt là cận trên.
 - B3 + B và B1wd + B dùng q của B2 chứ không tự chọn.
 - Bootstrap chỉ lấy mẫu lại câu, không phản ánh dao động giữa seed; chỉ có 3 seed.
-- Test chấm một lần: nếu cần chỉnh cấu hình nào nữa thì phải ghi là sau khi đã nhìn test.
+- Test chấm một lần. Mô hình cuối R4 được thêm sau khi đã có kết quả test ở đây, với luật chọn đặt trước trên dev (`docs/p04_results.md`).

@@ -591,7 +591,7 @@ def main():
 
     # ---- md
     bad = [c for c in checks if not c[3]]
-    L = ["# Hình kiến trúc K1–K3 (P0-A2)", "",
+    L = ["# Hình kiến trúc các mô hình", "",
          "Sinh bởi `scripts/arch_figures.py`. Không đọc file test. Hình ở `docs/fig/arch/`.", "",
          f"Câu ví dụ (dev, id `{ex['id']}`): “{' '.join(ex['tokens'])}”, intent “{ex['intent']}”.", "",
          "## Số liệu dùng trên hình", "",
@@ -618,8 +618,8 @@ def main():
          f"| B3 trên dev: câu fallback (tách lệch âm tiết) | {ceil['fallback_sent']}/{vn_int(ceil['n_sent'])} | như trên |",
          f"| B3 trên dev: âm tiết / từ | {td.vn(ceil['syl_per_word'], 2)} | như trên |",
          f"| B3: trần Slot F1 dev do tách từ, số câu bị cắt ngang span | {td.vn(ceil['f1'], 1)}, {ceil['conflict_sent']} | như trên |",
-         "", "**Đính chính `gd2_results.md` §7 mục 3:** trần 97,9 đúng, nhưng 137/1.415 là số câu *fallback* "
-         f"(underthesea tách lệch âm tiết), không phải số câu bị cắt ngang span ({ceil['conflict_sent']}).",
+         "", f"Trần Slot F1 của B3 thấp hơn 100 vì {ceil['conflict_sent']} câu có ranh giới từ cắt ngang span. "
+         f"{ceil['fallback_sent']} câu fallback giữ nguyên âm tiết nên không bị cắt.",
          "", "Ranh giới subword trên K3 là **sơ đồ** (máy không có tokenizer XLM-R/PhoBERT); hình ghi rõ điều này.", "",
          "## Kiểm tra", "", "| Kiểm tra | Tính được | Mong đợi | Đạt |", "|---|---|---|---|"]
     for name, got, want, ok in checks:

@@ -244,7 +244,7 @@ def main():
 
     # ---- md
     sub, n, names = x["sub"], x["n"], [labels.tags[j] for j in x["sub"]]
-    L = ["# Ví dụ CRF / Viterbi trên câu dev thật (P0-A3)", "",
+    L = ["# Ví dụ CRF / Viterbi trên câu dev thật", "",
          "Sinh bởi `scripts/viterbi_example.py` từ trọng số B1wd seed 42 (eval mode). Không đọc file test.", "",
          "## 1. Bỏ CRF lúc giải mã thì sao? (toàn bộ dev, cùng một mô hình)", "",
          "Cùng emission E của B1wd; chỉ khác cách giải mã. Đây là **ablation lúc giải mã**, không phải huấn luyện lại "

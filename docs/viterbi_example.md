@@ -1,4 +1,4 @@
-# Ví dụ CRF / Viterbi trên câu dev thật (P0-A3)
+# Ví dụ CRF / Viterbi trên câu dev thật
 
 Sinh bởi `scripts/viterbi_example.py` từ trọng số B1wd seed 42 (eval mode). Không đọc file test.
 

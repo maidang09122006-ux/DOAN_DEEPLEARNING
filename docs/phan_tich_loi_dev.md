@@ -60,7 +60,7 @@ Khi không nói gì thêm, số là của mô hình cuối R4.
 
     Miền trợ lý ảo chỉ có 3.956 câu train (29,4%), nhưng mô hình đã khớp chúng. Vì vậy lặp lại các câu này nhiều hơn khi lấy mẫu khó giúp được gì, còn dữ liệu đa dạng hơn (như thay giá trị slot) thì có cơ sở hơn. Hai kỹ thuật A và B thu hẹp khoảng cách ở miền trợ lý ảo từ 13,2 xuống 11,7 điểm, nhưng phần lớn vẫn còn. Mô hình cuối R4 đạt 98,82 ± 0,07 và 86,34 ± 0,38 trên dev ở hai miền; điểm train của nó chưa đo vì trọng số R4 chỉ nằm trên Kaggle.
 
-**Lưu ý khi viết:**
+**Lưu ý khi đọc:**
 - Các token và quy ước ở mục 2.3 và 2.10 do nhóm chọn **sau khi xem lỗi**, nên đây là phân tích khám phá, không phải giả thuyết đặt trước.
 - "Gắn với quy ước gán nhãn" không có nghĩa là nhãn sai. Script chỉ đếm theo token ở mép, không xét ngữ cảnh của câu, và chưa có người kiểm tra lại từng câu.
 

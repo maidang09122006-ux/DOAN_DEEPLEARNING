@@ -5,7 +5,7 @@
 - Bảng đầy đủ: `docs/gd3_suite_tables.md` (dev, mọi tập nhiễu), `docs/gd3_test_table.md`, `docs/gd3_bootstrap_table.md`.
 - Tạo lại: `scripts/make_eval_sets.py` → `scripts/eval_suite.py` (qua `scripts/run_gd3_suites.sh`) → `scripts/summarize_suite.py`, `scripts/diag_groups.py`, `scripts/bootstrap.py`.
 
-## 0. Kết luận cho Gate G3 (theo ngưỡng đặt trước)
+## 0. Kết luận theo ngưỡng đặt trước
 Mô hình tốt nhất trên dev là B2 (XLM-R).
 
 | Điều kiện | Ngưỡng | B2 đo được | Kết quả |
@@ -36,7 +36,7 @@ Test có 2.401 câu: 3.821 slot seen, 1.142 partial, 289 new. 3 seed, B0 1 run. 
 4. **B2 và B3 gần nhau:** B2 hơn nhẹ ở Slot F1 (+0,6) và ở nhóm seen. B3 hơn ở nhóm new (+2,8) và gap nhỏ nhất. Các chênh lệch này đều nhỏ hơn 1–2 lần std, nên không kết luận mạnh về test.
 5. Loại 7 câu bị gắn cờ `broken_annotation` chỉ đổi Slot F1 khoảng 0,05 điểm (ví dụ B2: 81,83 → 81,86). Không ảnh hưởng kết luận.
 
-## 2. Value swap (trục A, RQ2): có thuộc lòng giá trị không?
+## 2. Value swap (trục A): có thuộc lòng giá trị không?
 Câu dev; 1.315 câu có ít nhất một slot được thay, 2.144 span. Kho giá trị unseen lấy từ dev. **Giá trị "unseen" ở đây là pha trộn: 90% partial (1.922) và 10% new (222)**, nên đây là phép thử với giá trị lạ nhưng thường chia sẻ âm tiết với giá trị đã gặp.
 
 | Mô hình | Recall span, câu gốc | Swap-seen | Swap-unseen | Chênh (seen − unseen) |
@@ -51,17 +51,17 @@ Câu dev; 1.315 câu có ít nhất một slot được thay, 2.144 span. Kho gi
 - **Đối chứng sạch:** swap-seen chỉ thấp hơn câu gốc khoảng 1 điểm (ví dụ B1: 83,8 → 83,0), còn swap-unseen thấp hơn 14 điểm. Vậy việc đổi giá trị bản thân nó **không** gây tụt; cái gây tụt là giá trị **chưa gặp**.
 - Cả 7 mô hình đều có chênh lệch seen − unseen khác 0 một cách có ý nghĩa (bootstrap KTC 95% không chứa 0, ví dụ B2: [+7,9; +11,0]).
 - Pretrained giảm chênh lệch từ khoảng 14–16 xuống 8–9 điểm, nhưng **không xóa được**. Mô hình mạnh nhất vẫn bỏ sót khoảng 1 trên 4 span có giá trị lạ (recall 77,4).
-- **Kết luận cho RQ2 (trên dev, trong phạm vi phép thử này):** mô hình có thuộc lòng giá trị, và mức độ giảm dần theo thứ tự B0 > BiLSTM > Transformer.
+- **Kết luận (trên dev, trong phạm vi phép thử này):** mô hình có thuộc lòng giá trị, và mức độ giảm dần theo thứ tự B0 > BiLSTM > Transformer.
 - Hạn chế: kho giá trị lạ lấy từ dev và không kiểm tra tính hợp lý ngữ nghĩa khi ghép vào ngữ cảnh khác.
 
-**[Rà soát 10/12] Hai kiểm tra thêm về độ tin cậy của phép thử swap**
-1. **Độ dài giá trị không giải thích được chênh lệch.** Giá trị unseen trung bình dài hơn (3,29 âm tiết so với 2,84 ở swap-seen), nên có thể nghi chênh lệch là do span dài khó hơn. Chuẩn hóa theo phân bố độ dài của swap-seen thì chênh lệch còn **lớn hơn**: B2 9,4 → 12,3; B3 8,2 → 11,5; B1 (patience 10) 13,9 → 18,6. Chênh lệch tập trung ở giá trị **ngắn** (B2: 1 âm tiết 25,7; 2 âm tiết 15,3; 3 âm tiết 13,2; từ 4 âm tiết 3,3), vì giá trị dài thường là partial chia sẻ nhiều âm tiết với giá trị đã gặp. Kết luận Gate G3 điều kiện 1 **giữ nguyên, và còn chắc hơn**.
-2. **Intent Acc trên tập swap không hợp lệ, không được báo cáo như một kết quả.** Ngay cả swap-seen cũng làm Intent Acc giảm khoảng 5–6 điểm (B1: 94,3 → 88,1; B2: 96,3 → 91,0). Lỗi mới chủ yếu là "tăng độ sáng" ↔ "tăng mức độ / âm lượng / nhiệt độ": intent phụ thuộc vào thiết bị (đèn → độ sáng, quạt → mức độ, điều hòa → nhiệt độ), nên thay "đèn" bằng "quạt" làm **nhãn intent gold sai**. Recall slot vẫn dùng được vì cả hai điều kiện đều chịu cùng ảnh hưởng này, nhưng từ nay phép swap phải **ràng buộc theo intent** (chỉ thay bằng giá trị từng đi cùng intent đó). Bài học này áp dụng trực tiếp cho slot substitution ở GĐ4.
+**Hai kiểm tra thêm về độ tin cậy của phép thử swap**
+1. **Độ dài giá trị không giải thích được chênh lệch.** Giá trị unseen trung bình dài hơn (3,29 âm tiết so với 2,84 ở swap-seen), nên có thể nghi chênh lệch là do span dài khó hơn. Chuẩn hóa theo phân bố độ dài của swap-seen thì chênh lệch còn **lớn hơn**: B2 9,4 → 12,3; B3 8,2 → 11,5; B1 (patience 10) 13,9 → 18,6. Chênh lệch tập trung ở giá trị **ngắn** (B2: 1 âm tiết 25,7; 2 âm tiết 15,3; 3 âm tiết 13,2; từ 4 âm tiết 3,3), vì giá trị dài thường là partial chia sẻ nhiều âm tiết với giá trị đã gặp. Kết luận ở điều kiện 1 (§0) vì vậy giữ nguyên.
+2. **Intent Acc trên tập swap không hợp lệ nên không được dùng như một kết quả.** Ngay cả swap-seen cũng làm Intent Acc giảm khoảng 5–6 điểm (B1: 94,3 → 88,1; B2: 96,3 → 91,0). Lỗi mới chủ yếu là "tăng độ sáng" ↔ "tăng mức độ / âm lượng / nhiệt độ": intent phụ thuộc vào thiết bị (đèn → độ sáng, quạt → mức độ, điều hòa → nhiệt độ), nên thay "đèn" bằng "quạt" làm **nhãn intent gold sai**. Recall slot vẫn dùng được vì cả hai điều kiện đều chịu cùng ảnh hưởng này, nhưng phép thay giá trị khi huấn luyện ở GĐ4 được **ràng buộc theo intent** (chỉ thay bằng giá trị từng đi cùng intent đó).
 
-## 3. Value mask: chưa diễn giải được, không dùng cho Gate
+## 3. Value mask: chưa diễn giải được, không dùng để kết luận
 Recall loại slot khi giá trị bị thay bằng token `<mask>`: B0 0,6; B1 khoảng 36–41; B2 18,6 ± 14,2; B3 14,1 ± 11,9. Std của Transformer rất lớn.
 - Token `<mask>` chưa từng xuất hiện lúc fine-tune, nên mô hình có thể đang phản ứng với một đầu vào lạ chứ chưa chắc là "thiếu thông tin giá trị". Phép thử này **trộn hai thứ** (mất giá trị, và đầu vào bất thường), nên không rút kết luận "mô hình có dựa vào ngữ cảnh" từ nó.
-- Cách sửa nếu cần: huấn luyện có che ngẫu nhiên (entity masking, ứng viên của GĐ4), rồi mới đánh giá bằng mask. Khi đó phép thử mới hợp lệ.
+- Phép thử chỉ hợp lệ khi mô hình đã được huấn luyện có che ngẫu nhiên. GĐ4 thử cách huấn luyện này (A-mask) và nó không giúp nhận ra giá trị lạ.
 
 ## 4. Nhiễu văn bản (trục B)
 Slot F1 trên dev, mean ± std. "Bị đổi" là tỉ lệ token thực sự bị biến đổi (thấp hơn mức nhiễu danh nghĩa vì có âm tiết không áp dụng được).
@@ -77,15 +77,15 @@ Slot F1 trên dev, mean ± std. "Bị đổi" là tỉ lệ token thực sự b�
 | B3 PhoBERT | 87,4 | 63,4 | 12,4 | 61,0 | 85,7 | 63,6 | 46,4 |
 
 **Nhận xét**
-1. **Lỗi `<unk>` ở bản BiLSTM gốc (phát hiện ở rà soát 09/12) có ảnh hưởng rất lớn đến kết quả nhiễu.**
+1. **Lỗi `<unk>` ở bản BiLSTM gốc (`docs/gd2_results.md` §5) có ảnh hưởng rất lớn đến kết quả nhiễu.**
    - Word dropout chỉ thêm khoảng +0,4–1,0 điểm Slot F1 trên dữ liệu sạch (không có ý nghĩa thống kê: +0,43, KTC [−0,14; +1,00]).
    - Nhưng với nhiễu bỏ dấu 30%, word dropout thêm **+15,3 điểm** (KTC [+14,1; +16,5]).
-   - Kết luận ở GĐ2 rằng "BiLSTM sụp nặng hơn CRF khi mất dấu" chủ yếu là **hậu quả của lỗi này**, không phải đặc tính của BiLSTM. Đã đánh dấu sửa ở `docs/gd2_results.md`.
+   - Kết luận ở GĐ2 rằng "BiLSTM sụp nặng hơn CRF khi mất dấu" chủ yếu là **hậu quả của lỗi này**, không phải đặc tính của BiLSTM.
 2. **Một cách sửa rất rẻ đánh bại Transformer pretrained dưới nhiễu:** B1 + word dropout đạt 76,0 ở bỏ dấu 30% và 76,9 ở trộn 30%, trong khi B2 chỉ đạt 62,7 và 62,4. Ngược lại ở dữ liệu sạch B2 hơn khoảng 2 điểm. Vậy "mô hình lớn hơn" **không** giải quyết trục B, còn "dạy mô hình dùng ngữ cảnh khi gặp từ lạ" thì có.
-   - **[Rà soát 10/12] Phải nói đúng phạm vi:** đây là so một mô hình **có** kỹ thuật làm bền (word dropout) với một mô hình **không có** (B2 gốc). Nó cho thấy cách huấn luyện quan trọng hơn kích thước mô hình, nhưng **chưa** cho thấy BiLSTM tốt hơn XLM-R về bản chất. Phép so công bằng là B2 có huấn luyện chống nhiễu, và đó chính là thí nghiệm chính của GĐ4.
+   - Phạm vi của nhận xét này: đây là so một mô hình **có** kỹ thuật làm bền (word dropout) với một mô hình **không có** (B2 gốc). Nó cho thấy cách huấn luyện quan trọng hơn kích thước mô hình, nhưng **chưa** cho thấy BiLSTM tốt hơn XLM-R về bản chất. Phép so công bằng là B2 có huấn luyện chống nhiễu, và đó chính là thí nghiệm chính của GĐ4.
 3. **Char-CNN không giúp, và dưới nhiễu còn gây hại:** với word dropout, thêm char-CNN làm Slot F1 ở bỏ dấu 30% **thấp hơn 4,5 điểm** (71,5 so với 76,0; KTC [−5,5; −3,6]). Giả thuyết, chưa kiểm chứng: đặc trưng ký tự của chữ đã bỏ dấu chưa từng xuất hiện lúc huấn luyện nên cho tín hiệu nhiễu, còn bản không có char-CNN rơi về vector `<unk>` đã học và dựa vào ngữ cảnh.
 4. **Loại nhiễu:** viết tắt nhẹ nhất (Transformer chỉ tụt 1–2 điểm ở 30%, nhưng ở đây chỉ 5% token thực sự bị đổi). Bỏ dấu và Telex nặng ngang nhau.
-5. **Hạn chế quan trọng:** tham số nhiễu là giả định, bảng viết tắt do nhóm tự lập và chưa hiệu chỉnh bằng dữ liệu thật (ViLexNorm chưa tải). Các con số cho thấy **hướng** tụt, chưa phải mức tụt trong thực tế.
+5. **Hạn chế quan trọng:** tham số nhiễu là giả định, bảng viết tắt do nhóm tự lập và chưa hiệu chỉnh bằng dữ liệu thật. Các con số cho thấy **hướng** tụt, chưa phải mức tụt trong thực tế. GĐ4 thêm nhiễu theo mẫu người thật rút từ ViLexNorm.
 
 ## 5. So sánh thống kê (paired bootstrap, 10.000 lần, theo câu dev)
 Bootstrap chỉ lấy mẫu lại câu, **không** phản ánh dao động giữa các seed (chỉ 3 seed), nên cần đọc cùng với std ở các bảng trên.
@@ -105,11 +105,11 @@ Bootstrap chỉ lấy mẫu lại câu, **không** phản ánh dao động giữ
 Ghi chú: đổi patience 5 → 10 thêm khoảng +0,6 Slot F1 cho B1 (85,68 → 86,28 trên dev), nên bản B1 chính thức dùng patience 10 khi so với B2, B3.
 
 ## 6. Hạn chế
-- Tham số nhiễu là giả định, chưa hiệu chỉnh (cần ViLexNorm).
+- Tham số nhiễu là giả định, chưa hiệu chỉnh theo dữ liệu thật.
 - "Unseen" trong swap là 90% partial, 10% new.
 - Value mask chưa diễn giải được (§3).
 - B3: thống kê tách từ trong `suite.json` cộng dồn cả các tập nhiễu nên không diễn giải được, và trần 97,9 chỉ tính cho dev sạch.
 - Bootstrap chỉ lấy mẫu câu, không lấy mẫu seed.
 - Mô hình lưu ở fp16 nên Slot F1 khi nạp lại lệch tối đa 0,04 điểm so với lúc huấn luyện (2/22 run), không ảnh hưởng kết luận.
-- Intent Acc trên các tập swap không hợp lệ (§2, rà soát 10/12).
-- Dev đã dùng để chọn cấu hình, checkpoint, và để sinh kho giá trị lạ cho swap. Test vẫn chưa dùng cho bất kỳ quyết định phát triển nào.
+- Intent Acc trên các tập swap không hợp lệ (§2).
+- Dev đã dùng để chọn cấu hình, checkpoint, và để sinh kho giá trị lạ cho swap. Test không được dùng cho quyết định phát triển nào.

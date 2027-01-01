@@ -2,11 +2,11 @@
 # Đẩy 1 kernel GPU chạy danh sách job. Dùng:
 #   bash kaggle/push_kernel.sh <username> <kernel-slug> "configs/repro_phoatis_xlmr.yaml:42 configs/repro_phoatis_xlmr.yaml:43"
 # Kéo kết quả: kaggle kernels output <username>/<kernel-slug> -p experiments/kaggle/<kernel-slug>
-# Tham số 4 (P0-B): các split cho eval_suite, mặc định "dev". "dev test" CHỈ dùng sau preregistration (P0-7).
+# Tham số 4 (P0-B): các split cho eval_suite, mặc định "dev". "dev test" CHỈ dùng cho lần chấm test duy nhất (P0-7).
 set -e
 cd "$(dirname "$0")/.."
 U=$1; K=$2; JOBS=$3; SPLITS=${4:-dev}
-case " $SPLITS " in *" test "*) echo "CẢNH BÁO: kernel sẽ dự đoán test. Chỉ dùng cho lần chấm test đã preregister." >&2;; esac
+case " $SPLITS " in *" test "*) echo "CẢNH BÁO: kernel sẽ dự đoán test. Chỉ dùng cho lần chấm test duy nhất, sau khi đã khóa cấu hình." >&2;; esac
 D=kaggle/kernel_build/$K; rm -rf $D; mkdir -p $D
 { echo "JOBS = $(python -c "import sys,json;print(json.dumps(sys.argv[1].split()))" "$JOBS")"
   echo "SPLITS = $(python -c "import sys,json;print(json.dumps(sys.argv[1].split()))" "$SPLITS")"

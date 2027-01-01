@@ -3,7 +3,7 @@
 Thứ tự: substitute (mạch A) -> value_mask (mạch A) -> noisy (mạch B). Mọi phép giữ nhãn hợp lệ:
   noisy      : 1 âm tiết -> 1 token, nhãn giữ nguyên.
   substitute : thay giá trị span bằng giá trị khác cùng (loại, intent) lấy từ TRAIN, nhãn dựng lại.
-               Ràng buộc intent vì intent phụ thuộc giá trị (đèn -> "độ sáng"), xem rà soát GĐ3 10/12.
+               Ràng buộc intent vì intent phụ thuộc giá trị (đèn -> "độ sáng"), xem docs/gd3_results.md §2.
   value_mask : thay span bằng MỘT token mask (nhãn B-loại), đúng như phép thử mask của GĐ3.
 Config (khối `augment:` trong yaml):
   noise:      {q: 0.5, rates: [0.1, 0.3, 0.5], kinds: [nodiac, telex, abbrev]}   q = xác suất giữ câu sạch

@@ -92,16 +92,16 @@ Dataset private `ds201-slu-bundle` có version mới, sẵn sàng lúc 21:08 ng�
 2. **B2 bị clip ở 100% số bước** trong cả 2 epoch, ở cả K1 lẫn K2.
    - Grad-norm trước clipping trung bình 26,7 (epoch 1) và 17,9 (epoch 2), trong khi `max_grad_norm` = 1,0. B1 (ngưỡng 5) chỉ bị clip 6% số bước ở epoch 1 và 0% ở epoch 2.
    - Hệ quả: mọi bước của B2 thực chất dùng gradient đã chuẩn hóa về norm 1.
-   - Có nên đổi ngưỡng hay không là câu hỏi cho P0-4, chưa kết luận ở đây.
+   - Phần này chưa kết luận được có nên đổi ngưỡng hay không.
 3. **Grad-norm theo lớp** (K1, bước 50): các lớp 0–3 có norm khoảng 6,7–7,7, các lớp 7–8 khoảng 4,3–4,8, rồi các lớp 10–11 lại lên khoảng 7,3. Không giảm đơn điệu theo độ sâu.
 4. **K2 hội tụ sớm hơn hẳn K1:** select epoch 1 là 88,25 so với 69,45.
    - Đây là smoke test 1 seed, 2 epoch, **không phải thí nghiệm**. Không dùng số này để chọn cấu hình.
    - K2 có một đỉnh grad-norm rất lớn: 6.684 ở epoch 2, so với tối đa 357 ở K1.
-   - R4 trong P0-4 sẽ kiểm tra đúng câu hỏi này với 3 seed và luật chọn đặt trước.
+   - R4 trong P0-4 (`docs/p04_results.md`) kiểm tra đúng câu hỏi này với 3 seed và luật chọn đặt trước.
 
-## 5. Lưu ý cho các bước sau
+## 5. Lưu ý khi dùng log
 
-- **`scripts/training_dynamics.py` (P0-A) giờ bỏ qua run `p0b_smoke_*`.** Nó tự quét `experiments/kaggle/*/unz/runs/` và ban đầu đã gom 2 run smoke vào nhóm "run 1 seed (grid)". Đã sửa và chạy lại: 22/22 đạt, danh sách run 1 seed giống hệt trước P0-B.
-- **Lịch LR trong `training_dynamics.py` được tính lại từ config** theo công thức cũ (lịch = `epochs`), nên sẽ sai với các run dùng `lr_schedule_epochs`, `warmup_ratio` hoặc `llrd`. Phân tích P0-4 phải đọc LR **đã ghi** trong `train_steps.csv` và `train_log.csv`, không tính lại.
+- **`scripts/training_dynamics.py` (P0-A) bỏ qua hai run thử `p0b_smoke_*`**, vì chúng chỉ kiểm tra cơ chế chứ không phải thí nghiệm.
+- **Lịch LR trong `training_dynamics.py` được tính lại từ config** theo công thức cũ (lịch = `epochs`), nên không dùng được cho các run có `lr_schedule_epochs`, `warmup_ratio` hoặc `llrd`. Phân tích P0-4 đọc LR **đã ghi** trong `train_steps.csv` và `train_log.csv`, không tính lại.
 - **Tỉ lệ ‖Δθ‖/‖θ‖ phụ thuộc thang khởi tạo** của từng nhóm (§3). Khi so giữa các nhóm, nên báo kèm bước cập nhật tuyệt đối trên mỗi phần tử.
-- **Tái lập trên CPU cần cùng số thread.** `env.json` giờ ghi `cpu_threads`.
+- **Tái lập trên CPU cần cùng số thread.** `env.json` ghi lại `cpu_threads`.

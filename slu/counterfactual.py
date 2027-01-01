@@ -1,4 +1,4 @@
-"""Trục A (GĐ3, RQ2): tập đánh giá phản thực tế — value swap và value mask.
+"""Trục A (GĐ3): tập đánh giá phản thực tế — value swap và value mask.
 
 value swap: thay giá trị của slot bằng giá trị khác CÙNG LOẠI, giữ nguyên ngữ cảnh.
   mode="seen"   : giá trị lấy từ train (mô hình đã gặp)     -> đối chứng "chỉ đổi giá trị"

@@ -1,4 +1,4 @@
-"""GĐ4 §8: chấm TEST đúng MỘT LẦN cho các cấu hình cuối (đã khóa trên dev). Đọc dự đoán đã lưu, không chạy lại mô hình.
+"""GĐ4: chấm TEST đúng MỘT LẦN cho các cấu hình cuối (đã khóa trên dev). Đọc dự đoán đã lưu, không chạy lại mô hình.
 
 Cấu hình: B2/B3/B1wd gốc, gốc + sửa-trước (restore-then-parse), +B (nhiễu q0.5), B2+A (thay giá trị p0.5), B2+A+B.
 Tập: orig; nhiễu tự sinh (mixed_0.3, nodiac_1.0, telex_0.3, abbrev_0.3); nhiễu theo ViLexNorm (vilex_1x, vilex_3x);

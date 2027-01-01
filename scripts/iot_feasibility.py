@@ -3,9 +3,12 @@
 Chạy lần lượt (cần dữ liệu và trọng số trên máy, hai thứ này không có trong repo):
   python -X utf8 scripts/iot_feasibility.py export  --run <run> --variant trim-int8               nén, lưu thành một file
   python -X utf8 scripts/iot_feasibility.py predict --run <run> --variant trim-int8               dự đoán dev kèm độ tin cậy
-  python -X utf8 scripts/iot_feasibility.py cost    --run <run> --variant trim-int8 --threads 1   kích thước, RAM, độ trễ
+  python -X utf8 scripts/iot_feasibility.py cost    --run <run> --variant trim-int8 --threads 1 --core 14   kích thước, RAM, độ trễ
   python -X utf8 scripts/iot_feasibility.py report                                                -> docs/iot_results.json
   python -X utf8 scripts/iot_feasibility.py demo    --text "tat quat tran phong ngu sau 30 phut"  thử một câu bất kỳ
+
+CPU đời mới có hai loại nhân nên độ trễ phụ thuộc nhân mà hệ điều hành chọn. Số trong docs/ được đo riêng trên từng loại:
+trên i7-13700H, --core 2 là một nhân hiệu năng, --core 14 là một nhân tiết kiệm điện; mỗi hệ đo hai lượt rồi lấy trung bình.
 
 Hai cách nén, đều không cần huấn luyện lại:
   int8  lượng tử hóa động các lớp Linear và LSTM sang số nguyên 8 bit (trừ KEEP_FP32)
@@ -143,6 +146,8 @@ def step_predict(args):
 def step_cost(args):
     """Kích thước file, RAM của tiến trình và độ trễ mỗi câu (gồm tách subword, mô hình, Viterbi và dựng bản tin)."""
     proc, base = psutil.Process(), psutil.Process().memory_info().rss
+    if args.core >= 0:
+        proc.cpu_affinity([args.core])
     model, restore = load(args), None
     if args.fix_first:
         from normalize_baseline import Normalizer
@@ -161,7 +166,7 @@ def step_cost(args):
     fam, _ = name_of(args.run)
     emb = model.enc.embeddings.word_embeddings if hasattr(model, "enc") else model.emb
     variant = args.variant + "-fixfirst" * args.fix_first
-    res = {"model": fam, "variant": variant, "threads": args.threads, "n": len(ms), "vocab": emb.weight.shape[0],
+    res = {"model": fam, "variant": variant, "threads": args.threads, "core": args.core, "n": len(ms), "vocab": emb.weight.shape[0],
            "file_mb": packed(args.run, args.variant).stat().st_size / 1e6, "ram_mb": proc.memory_info().rss / 1e6,
            "ram_import_mb": base / 1e6, "ms_median": st.median(ms), "ms_p95": ms[int(0.95 * len(ms))],
            "on_battery": bool(bat and not bat.power_plugged)}
@@ -274,7 +279,7 @@ def step_report(args):
     res["bootstrap"] = {r.pop("name"): r for r in rows}
     runs = defaultdict(list)
     for c in read_jsonl(CACHE / "cost.jsonl"):
-        runs[c["model"], c["variant"], c["threads"]].append(c)
+        runs[c["model"], c["variant"], c["threads"], c.setdefault("core", -1)].append(c)
     res["cost"] = [{**g[0], "repeats": len(g), **{k: st.mean(c[k] for c in g) for k in ("ram_mb", "ms_median", "ms_p95")}}
                    for _, g in sorted(runs.items())]
     (ROOT / "docs" / "iot_results.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -304,6 +309,7 @@ def main():
     ap.add_argument("--variant", default="fp32", choices=["fp32", "int8", "trim", "trim-int8", "trim-int8-all"])
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--n", type=int, default=200, help="số câu đo độ trễ")
+    ap.add_argument("--core", type=int, default=-1, help="cost: ghim vào một nhân CPU, ví dụ một nhân tiết kiệm điện")
     ap.add_argument("--fix_first", action="store_true", help="cost: tính cả bước sửa câu trước khi vào mô hình")
     ap.add_argument("--text")
     ap.add_argument("--min_conf", type=float, default=0.5)

@@ -63,17 +63,19 @@ Cách làm và kết quả đầy đủ: [`docs/ablation_results.md`](docs/ablat
 
 Hàm `to_command` trong `slu/command.py` đổi intent và slot thành lệnh cho thiết bị, rồi đóng thành bản tin MQTT. Ví dụ *"tắt quạt trần phòng ngủ sau 30 phút"* thành `home/phong_ngu/quat_tran/set {"action": "off", "after_min": 30}`. Câu thiếu thiết bị hoặc có độ tin cậy dưới ngưỡng thì hệ thống hỏi lại.
 
-Bảng dưới đo trên 409 câu nhà thông minh của **dev**, trung bình 3 seed, một luồng CPU laptop (i7-13700H). Lệnh chỉ được tính đúng khi trùng hoàn toàn với lệnh dựng từ nhãn.
+Bảng dưới đo trên 409 câu nhà thông minh của **dev**, trung bình 3 seed. Lệnh chỉ được tính đúng khi trùng hoàn toàn với lệnh dựng từ nhãn. Thời gian là trung vị khi chỉ dùng một nhân hiệu năng (nhân mạnh) hoặc một nhân tiết kiệm điện (nhân yếu) của CPU laptop i7-13700H.
 
-| Hệ | File (MB) | RAM (MB) | Thời gian mỗi câu (ms) | Lệnh đúng, câu sạch (%) | Lệnh đúng, nhiễu trộn 30% (%) |
+| Hệ | File (MB) | RAM (MB) | Thời gian mỗi câu (ms), nhân mạnh / nhân yếu | Lệnh đúng, câu sạch (%) | Lệnh đúng, nhiễu trộn 30% (%) |
 |---|---|---|---|---|---|
-| BiLSTM | 4,9 | 251 | 5,2 | 93,6 | 72,8 |
-| BiLSTM + sửa câu trước | 4,9 | 268 | 5,5 | 93,6 | 93,5 |
-| XLM-R | 1.133 | 1.896 | 103 | 95,4 | 52,4 |
-| Mô hình cuối (R4) | 1.133 | 1.896 | 103 | 95,6 | 94,4 |
-| XLM-R + A + B, cắt từ điển và 8 bit | 188 | 771 | 71 | 95,4 | 94,5 |
+| BiLSTM | 4,9 | 252 | 2,6 / 5,2 | 93,6 | 72,8 |
+| BiLSTM + sửa câu trước | 4,9 | 268 | 2,7 / 5,4 | 93,6 | 93,5 |
+| XLM-R | 1.133 | 1.895 | 44 / 96 | 95,4 | 52,4 |
+| Mô hình cuối (R4) | 1.133 | 1.895 | 44 / 96 | 95,6 | 94,4 |
+| XLM-R + A + B, cắt từ điển và 8 bit | 188 | 769 | 32 / 68 | 95,4 | 94,5 |
 
-Chưa đo trên thiết bị IoT thật. Số liệu đầy đủ: [`docs/iot_results.json`](docs/iot_results.json).
+Đặt ngưỡng tin cậy thì hệ thống hỏi lại thay vì gửi lệnh không chắc. Ở nhiễu trộn 30% với ngưỡng 0,9, bản nén của XLM-R + A + B gửi sai 3,0% số câu và hỏi lại 10,6%; BiLSTM gửi sai 2,6% nhưng phải hỏi lại 49,2%.
+
+Phép nén được thử trên XLM-R + A + B, cùng kiến trúc và số tham số với mô hình cuối. Chưa đo trên thiết bị IoT thật. Số liệu đầy đủ: [`docs/iot_results.json`](docs/iot_results.json).
 
 ## Mô hình
 
@@ -167,6 +169,8 @@ python -m pytest tests
 - Huấn luyện trên Kaggle GPU dùng hai script:
   - `kaggle/build_bundle.sh` đóng gói code và dữ liệu thành dataset **private**;
   - `kaggle/push_kernel.sh` đẩy notebook chạy danh sách job.
+- Huấn luyện cả loạt BiLSTM và mô hình cổ điển trên CPU: `scripts/run_cpu_gd2_grid.sh`, `run_cpu_gd2_seeds.sh`, `run_cpu_gd3_bilstm.sh`, `run_cpu_gd4_bilstm.sh`.
+- Các script đã dùng cho lần chấm test duy nhất: `scripts/run_gd4_fill_test.sh` và `scripts/score_gd4_test.py` (GĐ4); `kaggle/kernel/score_test.py` và `scripts/score_p07_test.py` (mô hình cuối).
 
 ## Kỷ luật đánh giá
 
@@ -203,7 +207,9 @@ python -m pytest tests
 | `docs/iot_results.json` | Tính khả thi cho IoT: dung lượng, RAM, thời gian, tỉ lệ lệnh đúng, ngưỡng hỏi lại |
 | `docs/phan_tich_loi_dev.md` | Phân tích lỗi trên dev, gồm cả mô hình cuối |
 
-Trong các tài liệu này, "GĐ1" đến "GĐ5" là năm giai đoạn thực hiện; "P0-A", "P0-B", "P0-4", "P0-7" là các việc của GĐ5 (phân tích huấn luyện, đo đạc khi huấn luyện, lịch learning rate, chấm test mô hình cuối).
+Trong các tài liệu này, "GĐ1" đến "GĐ5" là năm giai đoạn thực hiện; "P0-A", "P0-B", "P0-4", "P0-7" là các việc của GĐ5 (phân tích huấn luyện, đo đạc khi huấn luyện, lịch learning rate, chấm test mô hình cuối). "GĐ0a" trong code là bước kiểm tra dữ liệu ban đầu (`data/README.md`).
+
+Vài file của GĐ5 trong `configs/` và `scripts/` được giữ nguyên như lúc chạy, nên phần đầu còn nhắc tới hai ghi chú lập trước thí nghiệm (`gd5_preregistration.md`, `spec_p04_lr_schedule.md`) không có trong repo. Luật chọn mô hình đặt trước nằm ở `docs/p04_results.md`.
 
 ## Tài liệu tham khảo dữ liệu và mô hình
 
